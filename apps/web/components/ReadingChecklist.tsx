@@ -34,18 +34,20 @@ export default function ReadingChecklist({ reference, storageKey = "ecg-checklis
 
   // Restore after mount (avoids SSR/client mismatch).
   useEffect(() => {
-    const raw = localStorage.getItem(storageKey);
-    if (raw) {
-      try {
-        setState({ ...emptyState(), ...JSON.parse(raw) });
-      } catch {
-        /* ignore corrupted state */
-      }
+    try {
+      const raw = localStorage.getItem(storageKey);
+      if (raw) setState({ ...emptyState(), ...JSON.parse(raw) });
+    } catch {
+      /* storage unavailable (sandboxed frame) or corrupted state */
     }
   }, [storageKey]);
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(state));
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      /* storage unavailable: progress is kept in memory only */
+    }
   }, [state, storageKey]);
 
   const progress = useMemo(() => {

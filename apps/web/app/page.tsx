@@ -1,4 +1,6 @@
 import Link from "next/link";
+import DemoApp from "@/components/DemoApp";
+import { DEMO } from "@/lib/demo";
 
 const MODULES = [
   {
@@ -19,6 +21,7 @@ const MODULES = [
 ];
 
 export default function Home() {
+  if (DEMO) return <DemoApp />;
   return (
     <div className="space-y-8">
       <section>

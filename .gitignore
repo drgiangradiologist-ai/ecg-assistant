@@ -8,3 +8,4 @@ __pycache__/
 .venv/
 services/api/data/
 .env
+apps/web/out/

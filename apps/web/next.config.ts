@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Static try-out build: `NEXT_PUBLIC_DEMO=1 next build` -> out/ (no backend, relative asset paths).
+  ...(DEMO ? { output: "export" as const, assetPrefix: ".", images: { unoptimized: true } } : {}),
   poweredByHeader: false,
-  async headers() {
+  ...(DEMO ? {} : { async headers() {
     return [
       {
         source: "/:path*",
@@ -14,7 +18,7 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
+  } }),
 };
 
 export default nextConfig;

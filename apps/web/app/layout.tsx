@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import DisclaimerBanner from "@/components/DisclaimerBanner";
+import { DEMO } from "@/lib/demo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ECG Assistant – Trợ lý học đọc điện tâm đồ",
   description: "Hỗ trợ học tập và đối chiếu đọc ECG 12 chuyển đạo. Không dùng để chẩn đoán.",
   robots: { index: false },
+  other: {
+    "claude:search":
+      "Ứng dụng học đọc điện tâm đồ 12 chuyển đạo: checklist 8 bước có chế độ tự đọc trước, thư viện mẫu ECG bình thường và bệnh lý, và luồng tải ảnh ECG để che thông tin, đo trên ảnh và xem kết quả phân tích mô phỏng. Giao diện tiếng Việt, nền sáng, thẻ trắng, điểm nhấn xanh dương. ECG trainer, EKG reading tutor.",
+  },
 };
 
 const NAV = [
@@ -21,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <header className="sticky top-0 z-10 bg-white/95 shadow-sm backdrop-blur">
           <DisclaimerBanner />
-          <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
+          {!DEMO && <nav className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
             <Link href="/" className="font-semibold text-sky-700">
               ECG Assistant
             </Link>
@@ -30,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 {n.label}
               </Link>
             ))}
-          </nav>
+          </nav>}
         </header>
         <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
         <footer className="mx-auto max-w-6xl px-4 pb-8 text-xs text-slate-500">

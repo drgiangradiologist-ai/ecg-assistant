@@ -65,3 +65,7 @@ Bật phân tích thật: `ECG_VLM_MODE=live`, rồi đăng nhập bằng `ant a
 Docker: `cp .env.example .env && docker compose up --build`.
 
 Khi sửa model Pydantic: `cd services/api && python -m scripts.export_schemas`, rồi cập nhật `apps/web/lib/types.ts`.
+
+## Bản dùng thử tĩnh (không cần máy chủ)
+
+`cd apps/web && npm run build:demo` tạo thư mục `out/`: một trang duy nhất định tuyến bằng `#hash`, ảnh xử lý ngay trên trình duyệt, kết quả phân tích là dữ liệu mô phỏng. Khi đưa lên máy chủ không cho phép thư mục bắt đầu bằng `_`, đổi `_next/` thành tên khác và thay chuỗi `_next/` trong `index.html` và các file JS tương ứng.
