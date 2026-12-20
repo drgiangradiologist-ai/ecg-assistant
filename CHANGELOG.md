@@ -5,6 +5,31 @@ Không ai ngoài người duyệt chuyên môn được đổi trạng thái san
 
 Người duyệt chuyên môn: _[điền tên, chuyên khoa, cơ sở công tác]_
 
+## [Chưa phát hành] – P2: công cụ đo trên ảnh và gợi ý che thông tin
+
+### Công cụ đo (`apps/web/components/ImageViewer.tsx`)
+- **Chỉnh nghiêng** ảnh ±15° (thanh trượt, bước 0,5°; phím `[` `]`) trước khi hiệu chuẩn. Lớp đo không xoay theo ảnh, nên "ngang trên màn hình" là ngang theo lưới đã chỉnh.
+- **Hiệu chuẩn đa ô**: người dùng nhập N ô lớn (1–20, mặc định 5), bấm 2 điểm cách nhau N ô lớn; px/mm = khoảng cách / (N × 5 mm). Có thể hiệu chuẩn nhiều lần, giá trị dùng là trung bình.
+- **Caliper khoảng** (RR, PR, QRS, QT, khác): 2 điểm, tính theo chiều ngang, hiện ms theo tốc độ giấy.
+- **Đo ST**: bấm 1 điểm trên đường đẳng điện (đoạn PR/TP), rồi bấm điểm J; hiện độ chênh mm và mV (theo biên độ), dương là chênh lên.
+- Tốc độ giấy và biên độ chỉnh ngay trong công cụ; ms và mV được tính lại khi đổi.
+- **Ghi theo chuyển đạo**: mỗi phép đo lưu kèm chuyển đạo và loại; bảng tổng hợp lấy **trung bình 3 lần đo gần nhất** cho mỗi chuyển đạo và loại, nhắc khi chưa đủ 3 nhịp; có RR thì tính tần số, có cả RR và QT cùng chuyển đạo thì tính QTc Bazett và Fridericia.
+- **Xuất CSV** (UTF-8 có BOM để mở bằng Excel; có thêm nút sao chép CSV vì một số khung nhúng chặn tải xuống) và **xuất ảnh PNG** (ảnh đã chỉnh nghiêng kèm các phép đo và dòng cảnh báo "chỉ dùng học tập").
+- **Phím tắt**: K kéo, C hiệu chuẩn, M đo khoảng, S đo ST, + / − phóng to/thu nhỏ, 0 vừa khung, [ ] xoay, Z hoàn tác, Esc bỏ điểm đang chọn. Phím tắt không chạy khi đang gõ trong ô nhập.
+
+### Gợi ý che thông tin bằng OCR (`components/RedactionCanvas.tsx`, `lib/ocr.ts`)
+- Nút "Gợi ý vùng có chữ (OCR)" chạy Tesseract.js (tiếng Việt + tiếng Anh) trong Web Worker **ngay trên trình duyệt**; bộ chạy và dữ liệu ngôn ngữ được tự lưu trữ trong `public/ocr` (sao chép từ npm khi build bằng `scripts/copy-ocr-assets.mjs`), nên ảnh không gửi đi đâu và không gọi CDN.
+- Gợi ý hiện thành khung cam (nên che) hoặc khung xanh (nhãn chuyển đạo, "25 mm/s", "10 mm/mV": nên giữ). **Không vùng nào bị che cho đến khi người dùng bấm "Che"** từng vùng hoặc "Che tất cả vùng cam"; có thể bỏ qua từng gợi ý; vẫn vẽ tay như cũ.
+- Ảnh xuất ra chỉ gồm ảnh gốc và các vùng đen đã xác nhận (không dính khung gợi ý). Nút tiếp tục ghi rõ số gợi ý chưa xử lý.
+- Lọc gợi ý có độ tin cậy < 45% để giảm nhận nhầm sóng ECG thành chữ.
+
+### Kiểm thử
+- Playwright ở 1280 px và 375 px trên ảnh thử có lưới 10 px/mm: OCR tìm đúng dòng họ tên + mã bệnh nhân trong khoảng 6 giây; hiệu chuẩn 2 lần qua 10 ô lớn cho 10,00 px/mm; 3 nhịp RR 200 px → 800 ms, QT 100 px → 400 ms, ST +20 px → +2,0 mm (+0,20 mV); tần số 75 l/ph, QTc Bazett 447 ms, Fridericia 431 ms; xoay, xuất CSV, xuất ảnh đều chạy; không gọi mạng ra ngoài; không lỗi/cảnh báo console; không tràn ngang.
+
+### Cần người duyệt xác nhận (P2)
+- Ngưỡng tin cậy OCR 45% và quy tắc "nên giữ" (nhãn chuyển đạo, giá trị kèm mm/s, mm/mV, Hz).
+- Ghi chú: OCR có thể bỏ sót chữ viết tay, chữ nghiêng, chữ chồng lên sóng; người dùng vẫn phải tự kiểm tra.
+
 ## [Chưa phát hành] – P1: thư viện mở rộng và Quiz
 
 ### Thư viện (55 mẫu, `apps/web/data/library.json`)

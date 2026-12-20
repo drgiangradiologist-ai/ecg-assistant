@@ -10,3 +10,4 @@ services/api/data/
 .env
 apps/web/out/
 *.egg-info/
+apps/web/public/ocr/
