@@ -1,0 +1,502 @@
+{
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Differential": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnosis": {
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "supporting": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+        },
+        "against": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Against",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "diagnosis",
+        "supporting",
+        "against",
+        "confidence"
+      ],
+      "title": "Differential",
+      "type": "object"
+    },
+    "ImageAssessment": {
+      "additionalProperties": false,
+      "description": "The model's own view of the image; cross-checked against the Tier-1 gate.",
+      "properties": {
+        "is_ecg": {
+          "title": "Is Ecg",
+          "type": "boolean"
+        },
+        "layout": {
+          "enum": [
+            "3x4",
+            "3x4+1",
+            "6x2",
+            "12x1",
+            "single_lead",
+            "other",
+            "unknown"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "leads_visible": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads Visible",
+          "type": "array"
+        },
+        "leads_missing_or_unreadable": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads Missing Or Unreadable",
+          "type": "array"
+        },
+        "grid_visible": {
+          "title": "Grid Visible",
+          "type": "boolean"
+        },
+        "calibration_pulse_visible": {
+          "title": "Calibration Pulse Visible",
+          "type": "boolean"
+        },
+        "paper_speed_mm_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Only if printed on image or given by user",
+          "title": "Paper Speed Mm S"
+        },
+        "paper_speed_source": {
+          "enum": [
+            "printed_on_image",
+            "user_provided",
+            "unknown"
+          ],
+          "title": "Paper Speed Source",
+          "type": "string"
+        },
+        "gain_mm_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gain Mm Mv"
+        },
+        "gain_source": {
+          "enum": [
+            "printed_on_image",
+            "calibration_pulse",
+            "user_provided",
+            "unknown"
+          ],
+          "title": "Gain Source",
+          "type": "string"
+        },
+        "artifacts": {
+          "description": "Baseline wander, tremor, lead reversal suspicion...",
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "readable_enough": {
+          "title": "Readable Enough",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "is_ecg",
+        "layout",
+        "leads_visible",
+        "leads_missing_or_unreadable",
+        "grid_visible",
+        "calibration_pulse_visible",
+        "paper_speed_mm_s",
+        "paper_speed_source",
+        "gain_mm_mv",
+        "gain_source",
+        "artifacts",
+        "readable_enough"
+      ],
+      "title": "ImageAssessment",
+      "type": "object"
+    },
+    "Impression": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Suggested pattern, phrased as a suggestion, not a diagnosis",
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "confidence",
+        "rationale"
+      ],
+      "title": "Impression",
+      "type": "object"
+    },
+    "KeyFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "leads": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
+        },
+        "evidence": {
+          "description": "Concrete visual evidence: which complexes, how many boxes",
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding",
+        "leads",
+        "evidence"
+      ],
+      "title": "KeyFinding",
+      "type": "object"
+    },
+    "Lead": {
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "rhythm_strip"
+      ],
+      "title": "Lead",
+      "type": "string"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "e.g. 'PR', 'QRS', 'QT', 'RR', 'heart_rate', 'axis'",
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric value, null if not measurable",
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "ms",
+            "bpm",
+            "deg",
+            "mm",
+            "mV"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/MeasurementMethod"
+        },
+        "leads": {
+          "description": "Leads where it was measured",
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "method",
+        "leads"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "MeasurementMethod": {
+      "enum": [
+        "measured_from_grid",
+        "estimated_visually",
+        "not_measurable"
+      ],
+      "title": "MeasurementMethod",
+      "type": "string"
+    },
+    "RedFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "flag": {
+          "title": "Flag",
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "routine",
+            "urgent",
+            "emergent"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        },
+        "advice": {
+          "description": "Always points to real clinical evaluation, never treatment",
+          "title": "Advice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "flag",
+        "urgency",
+        "advice"
+      ],
+      "title": "RedFlag",
+      "type": "object"
+    },
+    "StepFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/StepId"
+        },
+        "observation": {
+          "description": "What is actually visible, in Vietnamese, no diagnosis",
+          "title": "Observation",
+          "type": "string"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "interpretation": {
+          "description": "Short interpretation of this step only",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "uncertainty_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why confidence is not high; null if high",
+          "title": "Uncertainty Reason"
+        }
+      },
+      "required": [
+        "step",
+        "observation",
+        "measurements",
+        "interpretation",
+        "confidence",
+        "uncertainty_reason"
+      ],
+      "title": "StepFinding",
+      "type": "object"
+    },
+    "StepId": {
+      "description": "The 8 standard reading steps, in order.",
+      "enum": [
+        "rhythm",
+        "rate",
+        "axis",
+        "p_wave_pr",
+        "qrs",
+        "st_t",
+        "qtc",
+        "territory"
+      ],
+      "title": "StepId",
+      "type": "string"
+    },
+    "VerifyItem": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "description": "What the learner must re-measure on the paper ECG",
+          "title": "Item",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "reason"
+      ],
+      "title": "VerifyItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exact structured output required from the vision model (Tier 2).",
+  "properties": {
+    "image_assessment": {
+      "$ref": "#/$defs/ImageAssessment"
+    },
+    "analysis_performed": {
+      "description": "False if image not ECG or not readable",
+      "title": "Analysis Performed",
+      "type": "boolean"
+    },
+    "not_performed_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Not Performed Reason"
+    },
+    "steps": {
+      "description": "Exactly the 8 steps in order when performed, else empty",
+      "items": {
+        "$ref": "#/$defs/StepFinding"
+      },
+      "title": "Steps",
+      "type": "array"
+    },
+    "key_findings": {
+      "items": {
+        "$ref": "#/$defs/KeyFinding"
+      },
+      "title": "Key Findings",
+      "type": "array"
+    },
+    "primary_impression": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Impression"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "differentials": {
+      "items": {
+        "$ref": "#/$defs/Differential"
+      },
+      "title": "Differentials",
+      "type": "array"
+    },
+    "must_verify_on_paper": {
+      "items": {
+        "$ref": "#/$defs/VerifyItem"
+      },
+      "title": "Must Verify On Paper",
+      "type": "array"
+    },
+    "red_flags": {
+      "items": {
+        "$ref": "#/$defs/RedFlag"
+      },
+      "title": "Red Flags",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "image_assessment",
+    "analysis_performed",
+    "not_performed_reason",
+    "steps",
+    "key_findings",
+    "primary_impression",
+    "differentials",
+    "must_verify_on_paper",
+    "red_flags",
+    "limitations"
+  ],
+  "title": "VLMAnalysis",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecg-assistant.local/schemas/vlm-analysis.schema.json"
+}

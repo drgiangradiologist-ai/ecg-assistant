@@ -1,0 +1,238 @@
+[
+  {
+    "schema_version": "1.0.0",
+    "id": "lib_0001",
+    "slug": "nhip-xoang-binh-thuong",
+    "title_vi": "Nhịp xoang bình thường",
+    "title_en": "Normal sinus rhythm",
+    "category": "normal",
+    "subcategory": null,
+    "difficulty": "basic",
+    "summary": "ECG 12 chuyển đạo trong giới hạn bình thường ở người trưởng thành: mẫu đối chiếu cho mọi bước đọc.",
+    "images": [
+      {
+        "src": "/library/placeholder-12lead.svg",
+        "alt": "ECG 12 chuyển đạo nhịp xoang bình thường, bố cục 3x4 kèm dải nhịp DII",
+        "width": 1600,
+        "height": 900,
+        "paper_speed_mm_s": 25,
+        "gain_mm_mv": 10,
+        "layout": "3x4+1"
+      }
+    ],
+    "parameters": {
+      "rate_bpm": {"min": 60, "max": 100, "typical": 72},
+      "pr_ms": {"min": 120, "max": 200, "typical": 160},
+      "qrs_ms": {"min": 70, "max": 110, "typical": 90},
+      "qtc_ms": {"min": 350, "max": 450, "typical": 410},
+      "axis_deg": {"min": -30, "max": 90, "typical": 60},
+      "rhythm": "Xoang, đều"
+    },
+    "key_features": [
+      {"feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS", "leads": ["II", "aVR"], "is_mandatory": true},
+      {"feature": "PR 120–200 ms và hằng định", "leads": ["II"], "is_mandatory": true},
+      {"feature": "QRS hẹp < 110 ms, chuyển tiếp V3–V4", "leads": ["V3", "V4"], "is_mandatory": true},
+      {"feature": "ST đẳng điện, T cùng chiều QRS (trừ aVR, có thể V1, DIII)", "leads": [], "is_mandatory": true}
+    ],
+    "differentials": [
+      {"diagnosis": "Nhịp nhĩ lạc chỗ", "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).", "related_slug": null}
+    ],
+    "teaching_points": [
+      "Luôn xác định nhịp và tần số trước khi tìm bất thường hình thái.",
+      "Sóng T âm đơn độc ở DIII hoặc V1 có thể bình thường."
+    ],
+    "pitfalls": [
+      "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc dextrocardia."
+    ],
+    "clinical_relevance": null,
+    "tags": ["co-ban", "doi-chieu"],
+    "sources": [
+      {
+        "name": "PTB-XL (PhysioNet)",
+        "url": "https://physionet.org/content/ptb-xl/",
+        "license": "CC-BY-4.0",
+        "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+        "retrieved_at": null,
+        "modifications": "Ảnh dựng lại từ tín hiệu số; bản placeholder cho tới khi dựng xong."
+      }
+    ],
+    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."}
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "lib_0002",
+    "slug": "rung-nhi",
+    "title_vi": "Rung nhĩ",
+    "title_en": "Atrial fibrillation",
+    "category": "arrhythmia",
+    "subcategory": "Nhịp nhanh trên thất",
+    "difficulty": "basic",
+    "summary": "Nhịp không đều hoàn toàn, không có sóng P rõ, có thể thấy sóng f lăn tăn ở V1.",
+    "images": [
+      {
+        "src": "/library/placeholder-12lead.svg",
+        "alt": "ECG rung nhĩ đáp ứng thất nhanh",
+        "width": 1600,
+        "height": 900,
+        "paper_speed_mm_s": 25,
+        "gain_mm_mv": 10,
+        "layout": "3x4+1"
+      }
+    ],
+    "parameters": {
+      "rate_bpm": {"min": 60, "max": 180, "typical": 120},
+      "pr_ms": null,
+      "qrs_ms": {"min": 70, "max": 110, "typical": 90},
+      "qtc_ms": null,
+      "axis_deg": null,
+      "rhythm": "Không đều hoàn toàn"
+    },
+    "key_features": [
+      {"feature": "RR không đều, không theo quy luật", "leads": ["rhythm_strip"], "is_mandatory": true},
+      {"feature": "Không có sóng P rõ ràng", "leads": ["II", "V1"], "is_mandatory": true},
+      {"feature": "Sóng f (đường nền lăn tăn) rõ nhất ở V1", "leads": ["V1"], "is_mandatory": false}
+    ],
+    "differentials": [
+      {"diagnosis": "Cuồng nhĩ dẫn truyền thay đổi", "how_to_distinguish": "Sóng F răng cưa đều ~300/ph ở DII, DIII, aVF.", "related_slug": null},
+      {"diagnosis": "Nhịp nhanh nhĩ đa ổ", "how_to_distinguish": "Có ≥ 3 hình dạng sóng P khác nhau, đường nền đẳng điện giữa các P.", "related_slug": null},
+      {"diagnosis": "Nhịp xoang có ngoại tâm thu nhĩ dày", "how_to_distinguish": "Vẫn thấy P xoang đi trước phần lớn QRS.", "related_slug": "nhip-xoang-binh-thuong"}
+    ],
+    "teaching_points": [
+      "Với nhịp không đều, tính tần số bằng cách đếm QRS trong 10 giây × 6.",
+      "Không tính QTc tin cậy khi RR thay đổi nhiều."
+    ],
+    "pitfalls": [
+      "Nhiễu run cơ có thể giả sóng f: kiểm tra xem RR có thực sự không đều."
+    ],
+    "clinical_relevance": "Liên quan nguy cơ huyết khối tắc mạch; đánh giá lâm sàng theo hướng dẫn hiện hành.",
+    "tags": ["roi-loan-nhip"],
+    "sources": [
+      {
+        "name": "PTB-XL (PhysioNet)",
+        "url": "https://physionet.org/content/ptb-xl/",
+        "license": "CC-BY-4.0",
+        "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+        "retrieved_at": null,
+        "modifications": "Placeholder."
+      }
+    ],
+    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "lib_0003",
+    "slug": "stemi-thanh-duoi",
+    "title_vi": "STEMI thành dưới",
+    "title_en": "Inferior STEMI",
+    "category": "ischemia_infarction",
+    "subcategory": "Hội chứng vành cấp",
+    "difficulty": "intermediate",
+    "summary": "ST chênh lên ở DII, DIII, aVF kèm soi gương ở aVL; luôn tìm thêm tổn thương thất phải và thành sau.",
+    "images": [
+      {
+        "src": "/library/placeholder-12lead.svg",
+        "alt": "ECG ST chênh lên vùng dưới kèm soi gương aVL",
+        "width": 1600,
+        "height": 900,
+        "paper_speed_mm_s": 25,
+        "gain_mm_mv": 10,
+        "layout": "3x4+1"
+      }
+    ],
+    "parameters": {
+      "rate_bpm": {"min": 50, "max": 110, "typical": 75},
+      "pr_ms": null,
+      "qrs_ms": null,
+      "qtc_ms": null,
+      "axis_deg": null,
+      "rhythm": "Thường là xoang; có thể kèm block AV"
+    },
+    "key_features": [
+      {"feature": "ST chênh lên ≥ 1 mm ở ≥ 2 chuyển đạo dưới liên tiếp", "leads": ["II", "III", "aVF"], "is_mandatory": true},
+      {"feature": "ST chênh xuống soi gương ở aVL (± DI)", "leads": ["aVL", "I"], "is_mandatory": false},
+      {"feature": "ST chênh ở DIII > DII gợi ý thủ phạm động mạch vành phải", "leads": ["II", "III"], "is_mandatory": false}
+    ],
+    "differentials": [
+      {"diagnosis": "Viêm màng ngoài tim", "how_to_distinguish": "ST chênh lan tỏa, lõm, PR chênh xuống, không soi gương (trừ aVR, V1).", "related_slug": null},
+      {"diagnosis": "Tái cực sớm lành tính", "how_to_distinguish": "Thường ở chuyển đạo ngực, có khía J, không soi gương, ổn định theo thời gian.", "related_slug": null}
+    ],
+    "teaching_points": [
+      "Làm V4R khi nghi nhồi máu thất phải; ghi V7–V9 khi ST chênh xuống V1–V3.",
+      "Kiểm tra block AV đi kèm."
+    ],
+    "pitfalls": [
+      "Bỏ sót soi gương nhẹ ở aVL – đôi khi là dấu hiệu sớm nhất."
+    ],
+    "clinical_relevance": "Hình ảnh cần đánh giá lâm sàng cấp cứu ngay theo quy trình của cơ sở.",
+    "tags": ["cap-cuu", "thieu-mau"],
+    "sources": [
+      {
+        "name": "PTB-XL (PhysioNet)",
+        "url": "https://physionet.org/content/ptb-xl/",
+        "license": "CC-BY-4.0",
+        "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+        "retrieved_at": null,
+        "modifications": "Placeholder."
+      }
+    ],
+    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+  },
+  {
+    "schema_version": "1.0.0",
+    "id": "lib_0004",
+    "slug": "tang-kali-mau",
+    "title_vi": "Tăng kali máu",
+    "title_en": "Hyperkalaemia",
+    "category": "electrolyte_drug",
+    "subcategory": "Rối loạn điện giải",
+    "difficulty": "intermediate",
+    "summary": "Chuỗi biến đổi theo mức độ: T cao nhọn đáy hẹp → PR dài, P dẹt → QRS giãn rộng → dạng sóng sin.",
+    "images": [
+      {
+        "src": "/library/placeholder-12lead.svg",
+        "alt": "ECG sóng T cao nhọn ở chuyển đạo trước tim",
+        "width": 1600,
+        "height": 900,
+        "paper_speed_mm_s": 25,
+        "gain_mm_mv": 10,
+        "layout": "3x4+1"
+      }
+    ],
+    "parameters": {
+      "rate_bpm": null,
+      "pr_ms": {"min": 160, "max": 300, "typical": null},
+      "qrs_ms": {"min": 90, "max": 200, "typical": null},
+      "qtc_ms": null,
+      "axis_deg": null,
+      "rhythm": "Thay đổi theo mức độ"
+    },
+    "key_features": [
+      {"feature": "Sóng T cao, nhọn, đáy hẹp, đối xứng", "leads": ["V2", "V3", "V4"], "is_mandatory": true},
+      {"feature": "P dẹt hoặc mất, PR kéo dài", "leads": ["II"], "is_mandatory": false},
+      {"feature": "QRS giãn rộng, có thể hòa với T thành dạng sin", "leads": [], "is_mandatory": false}
+    ],
+    "differentials": [
+      {"diagnosis": "Sóng T tối cấp trong nhồi máu", "how_to_distinguish": "T cao nhưng đáy rộng, khu trú theo vùng động mạch, có thể kèm ST chênh.", "related_slug": "stemi-thanh-duoi"},
+      {"diagnosis": "Biến thể bình thường ở người trẻ", "how_to_distinguish": "T cao nhưng không nhọn đáy hẹp, PR/QRS bình thường.", "related_slug": null}
+    ],
+    "teaching_points": [
+      "ECG không nhạy để loại trừ tăng kali: ECG bình thường không loại trừ kali cao."
+    ],
+    "pitfalls": [
+      "Nhầm QRS rộng do tăng kali với nhịp nhanh thất."
+    ],
+    "clinical_relevance": "Có thể đe dọa tính mạng; cần xét nghiệm và đánh giá lâm sàng khẩn.",
+    "tags": ["dien-giai", "cap-cuu"],
+    "sources": [
+      {
+        "name": "PTB-XL (PhysioNet)",
+        "url": "https://physionet.org/content/ptb-xl/",
+        "license": "CC-BY-4.0",
+        "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+        "retrieved_at": null,
+        "modifications": "Placeholder."
+      }
+    ],
+    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+  }
+]

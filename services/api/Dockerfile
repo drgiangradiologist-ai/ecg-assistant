@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY services/api/pyproject.toml ./
+COPY services/api/app ./app
+RUN pip install --no-cache-dir .
+COPY apps/web/data/library.json /data/library.json
+ENV ECG_LIBRARY_FILE=/data/library.json ECG_DATA_DIR=/var/lib/ecg
+RUN useradd -m app && mkdir -p /var/lib/ecg && chown app /var/lib/ecg
+USER app
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

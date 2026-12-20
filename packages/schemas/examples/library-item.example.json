@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "id": "lib_0001",
+  "slug": "nhip-xoang-binh-thuong",
+  "title_vi": "Nhịp xoang bình thường",
+  "title_en": "Normal sinus rhythm",
+  "category": "normal",
+  "subcategory": null,
+  "difficulty": "basic",
+  "summary": "ECG 12 chuyển đạo trong giới hạn bình thường ở người trưởng thành: mẫu đối chiếu cho mọi bước đọc.",
+  "images": [
+    {
+      "src": "/library/placeholder-12lead.svg",
+      "alt": "ECG 12 chuyển đạo nhịp xoang bình thường, bố cục 3x4 kèm dải nhịp DII",
+      "width": 1600,
+      "height": 900,
+      "paper_speed_mm_s": 25,
+      "gain_mm_mv": 10,
+      "layout": "3x4+1"
+    }
+  ],
+  "parameters": {
+    "rate_bpm": {
+      "min": 60,
+      "max": 100,
+      "typical": 72
+    },
+    "pr_ms": {
+      "min": 120,
+      "max": 200,
+      "typical": 160
+    },
+    "qrs_ms": {
+      "min": 70,
+      "max": 110,
+      "typical": 90
+    },
+    "qtc_ms": {
+      "min": 350,
+      "max": 450,
+      "typical": 410
+    },
+    "axis_deg": {
+      "min": -30,
+      "max": 90,
+      "typical": 60
+    },
+    "rhythm": "Xoang, đều"
+  },
+  "key_features": [
+    {
+      "feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS",
+      "leads": [
+        "II",
+        "aVR"
+      ],
+      "is_mandatory": true
+    },
+    {
+      "feature": "PR 120–200 ms và hằng định",
+      "leads": [
+        "II"
+      ],
+      "is_mandatory": true
+    },
+    {
+      "feature": "QRS hẹp < 110 ms, chuyển tiếp V3–V4",
+      "leads": [
+        "V3",
+        "V4"
+      ],
+      "is_mandatory": true
+    },
+    {
+      "feature": "ST đẳng điện, T cùng chiều QRS (trừ aVR, có thể V1, DIII)",
+      "leads": [],
+      "is_mandatory": true
+    }
+  ],
+  "differentials": [
+    {
+      "diagnosis": "Nhịp nhĩ lạc chỗ",
+      "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).",
+      "related_slug": null
+    }
+  ],
+  "teaching_points": [
+    "Luôn xác định nhịp và tần số trước khi tìm bất thường hình thái.",
+    "Sóng T âm đơn độc ở DIII hoặc V1 có thể bình thường."
+  ],
+  "pitfalls": [
+    "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc dextrocardia."
+  ],
+  "clinical_relevance": null,
+  "tags": [
+    "co-ban",
+    "doi-chieu"
+  ],
+  "sources": [
+    {
+      "name": "PTB-XL (PhysioNet)",
+      "url": "https://physionet.org/content/ptb-xl/",
+      "license": "CC-BY-4.0",
+      "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+      "retrieved_at": null,
+      "modifications": "Ảnh dựng lại từ tín hiệu số; bản placeholder cho tới khi dựng xong."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewed_by": [],
+    "reviewed_at": null,
+    "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."
+  }
+}

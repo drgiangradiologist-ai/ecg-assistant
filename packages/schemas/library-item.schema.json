@@ -1,0 +1,544 @@
+{
+  "$defs": {
+    "Category": {
+      "enum": [
+        "normal",
+        "arrhythmia",
+        "ischemia_infarction",
+        "conduction_block",
+        "chamber_enlargement",
+        "electrolyte_drug"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "DifferentialEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnosis": {
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "how_to_distinguish": {
+          "title": "How To Distinguish",
+          "type": "string"
+        },
+        "related_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Related Slug"
+        }
+      },
+      "required": [
+        "diagnosis",
+        "how_to_distinguish"
+      ],
+      "title": "DifferentialEntry",
+      "type": "object"
+    },
+    "KeyFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "leads": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
+        },
+        "is_mandatory": {
+          "default": true,
+          "description": "Required to call the pattern",
+          "title": "Is Mandatory",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "feature"
+      ],
+      "title": "KeyFeature",
+      "type": "object"
+    },
+    "Lead": {
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "rhythm_strip"
+      ],
+      "title": "Lead",
+      "type": "string"
+    },
+    "LibraryImage": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "description": "Path under /public or CDN URL; already de-identified",
+          "title": "Src",
+          "type": "string"
+        },
+        "alt": {
+          "title": "Alt",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "paper_speed_mm_s": {
+          "enum": [
+            25,
+            50
+          ],
+          "title": "Paper Speed Mm S",
+          "type": "integer"
+        },
+        "gain_mm_mv": {
+          "enum": [
+            5,
+            10,
+            20
+          ],
+          "title": "Gain Mm Mv",
+          "type": "integer"
+        },
+        "layout": {
+          "enum": [
+            "3x4",
+            "3x4+1",
+            "6x2",
+            "12x1",
+            "single_lead"
+          ],
+          "title": "Layout",
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "alt",
+        "width",
+        "height",
+        "paper_speed_mm_s",
+        "gain_mm_mv",
+        "layout"
+      ],
+      "title": "LibraryImage",
+      "type": "object"
+    },
+    "License": {
+      "enum": [
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-SA-4.0",
+        "CC-BY-NC-SA-4.0",
+        "public-domain",
+        "own-work",
+        "written-permission"
+      ],
+      "title": "License",
+      "type": "string"
+    },
+    "Parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "rate_bpm": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pr_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "qrs_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "qtc_ms": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "axis_deg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rhythm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rhythm"
+        }
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "typical": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Typical"
+        }
+      },
+      "title": "Range",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "retired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewed_by": {
+          "description": "Clinician reviewer names/roles",
+          "items": {
+            "type": "string"
+          },
+          "title": "Reviewed By",
+          "type": "array"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Review",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "license": {
+          "$ref": "#/$defs/License"
+        },
+        "attribution": {
+          "description": "Exact attribution text to display",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "modifications": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cropping, annotations, re-rendering...",
+          "title": "Modifications"
+        }
+      },
+      "required": [
+        "name",
+        "license",
+        "attribution"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "slug": {
+      "title": "Slug",
+      "type": "string"
+    },
+    "title_vi": {
+      "title": "Title Vi",
+      "type": "string"
+    },
+    "title_en": {
+      "title": "Title En",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/Category"
+    },
+    "subcategory": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subcategory"
+    },
+    "difficulty": {
+      "enum": [
+        "basic",
+        "intermediate",
+        "advanced"
+      ],
+      "title": "Difficulty",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "images": {
+      "items": {
+        "$ref": "#/$defs/LibraryImage"
+      },
+      "title": "Images",
+      "type": "array"
+    },
+    "parameters": {
+      "$ref": "#/$defs/Parameters"
+    },
+    "key_features": {
+      "items": {
+        "$ref": "#/$defs/KeyFeature"
+      },
+      "title": "Key Features",
+      "type": "array"
+    },
+    "differentials": {
+      "items": {
+        "$ref": "#/$defs/DifferentialEntry"
+      },
+      "title": "Differentials",
+      "type": "array"
+    },
+    "teaching_points": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Teaching Points",
+      "type": "array"
+    },
+    "pitfalls": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pitfalls",
+      "type": "array"
+    },
+    "clinical_relevance": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clinical Relevance"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "review": {
+      "$ref": "#/$defs/Review"
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "title_vi",
+    "title_en",
+    "category",
+    "difficulty",
+    "summary",
+    "images",
+    "parameters",
+    "key_features",
+    "differentials",
+    "teaching_points",
+    "pitfalls",
+    "sources",
+    "review"
+  ],
+  "title": "LibraryItem",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecg-assistant.local/schemas/library-item.schema.json"
+}

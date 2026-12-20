@@ -1,0 +1,908 @@
+{
+  "$defs": {
+    "AnalysisStatus": {
+      "enum": [
+        "completed",
+        "blocked_by_quality_gate",
+        "not_performed",
+        "error"
+      ],
+      "title": "AnalysisStatus",
+      "type": "string"
+    },
+    "ClinicalContext": {
+      "additionalProperties": false,
+      "description": "Minimal clinical context. No names, IDs, dates of birth or addresses.",
+      "properties": {
+        "age_years": {
+          "anyOf": [
+            {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Years"
+        },
+        "sex": {
+          "$ref": "#/$defs/Sex",
+          "default": "unknown"
+        },
+        "chief_complaint": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chief Complaint"
+        },
+        "medications": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Medications"
+        },
+        "paper_speed_mm_s": {
+          "anyOf": [
+            {
+              "enum": [
+                25,
+                50
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paper Speed Mm S"
+        },
+        "gain_mm_mv": {
+          "anyOf": [
+            {
+              "enum": [
+                5,
+                10,
+                20
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gain Mm Mv"
+        }
+      },
+      "title": "ClinicalContext",
+      "type": "object"
+    },
+    "Confidence": {
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "Differential": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnosis": {
+          "title": "Diagnosis",
+          "type": "string"
+        },
+        "supporting": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting",
+          "type": "array"
+        },
+        "against": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Against",
+          "type": "array"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "diagnosis",
+        "supporting",
+        "against",
+        "confidence"
+      ],
+      "title": "Differential",
+      "type": "object"
+    },
+    "DigitizationSlot": {
+      "additionalProperties": false,
+      "description": "Tier 3 placeholder: digitization -> 1D-CNN/ResNet. Not active in the MVP.",
+      "properties": {
+        "status": {
+          "default": "not_available",
+          "enum": [
+            "not_available",
+            "pending",
+            "completed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "predictions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Predictions",
+          "type": "array"
+        }
+      },
+      "title": "DigitizationSlot",
+      "type": "object"
+    },
+    "ImageAssessment": {
+      "additionalProperties": false,
+      "description": "The model's own view of the image; cross-checked against the Tier-1 gate.",
+      "properties": {
+        "is_ecg": {
+          "title": "Is Ecg",
+          "type": "boolean"
+        },
+        "layout": {
+          "enum": [
+            "3x4",
+            "3x4+1",
+            "6x2",
+            "12x1",
+            "single_lead",
+            "other",
+            "unknown"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "leads_visible": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads Visible",
+          "type": "array"
+        },
+        "leads_missing_or_unreadable": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads Missing Or Unreadable",
+          "type": "array"
+        },
+        "grid_visible": {
+          "title": "Grid Visible",
+          "type": "boolean"
+        },
+        "calibration_pulse_visible": {
+          "title": "Calibration Pulse Visible",
+          "type": "boolean"
+        },
+        "paper_speed_mm_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Only if printed on image or given by user",
+          "title": "Paper Speed Mm S"
+        },
+        "paper_speed_source": {
+          "enum": [
+            "printed_on_image",
+            "user_provided",
+            "unknown"
+          ],
+          "title": "Paper Speed Source",
+          "type": "string"
+        },
+        "gain_mm_mv": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gain Mm Mv"
+        },
+        "gain_source": {
+          "enum": [
+            "printed_on_image",
+            "calibration_pulse",
+            "user_provided",
+            "unknown"
+          ],
+          "title": "Gain Source",
+          "type": "string"
+        },
+        "artifacts": {
+          "description": "Baseline wander, tremor, lead reversal suspicion...",
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "readable_enough": {
+          "title": "Readable Enough",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "is_ecg",
+        "layout",
+        "leads_visible",
+        "leads_missing_or_unreadable",
+        "grid_visible",
+        "calibration_pulse_visible",
+        "paper_speed_mm_s",
+        "paper_speed_source",
+        "gain_mm_mv",
+        "gain_source",
+        "artifacts",
+        "readable_enough"
+      ],
+      "title": "ImageAssessment",
+      "type": "object"
+    },
+    "Impression": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "description": "Suggested pattern, phrased as a suggestion, not a diagnosis",
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "confidence",
+        "rationale"
+      ],
+      "title": "Impression",
+      "type": "object"
+    },
+    "KeyFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "finding": {
+          "title": "Finding",
+          "type": "string"
+        },
+        "leads": {
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
+        },
+        "evidence": {
+          "description": "Concrete visual evidence: which complexes, how many boxes",
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "finding",
+        "leads",
+        "evidence"
+      ],
+      "title": "KeyFinding",
+      "type": "object"
+    },
+    "Lead": {
+      "enum": [
+        "I",
+        "II",
+        "III",
+        "aVR",
+        "aVL",
+        "aVF",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5",
+        "V6",
+        "rhythm_strip"
+      ],
+      "title": "Lead",
+      "type": "string"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "e.g. 'PR', 'QRS', 'QT', 'RR', 'heart_rate', 'axis'",
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Numeric value, null if not measurable",
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "ms",
+            "bpm",
+            "deg",
+            "mm",
+            "mV"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/MeasurementMethod"
+        },
+        "leads": {
+          "description": "Leads where it was measured",
+          "items": {
+            "$ref": "#/$defs/Lead"
+          },
+          "title": "Leads",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "unit",
+        "method",
+        "leads"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "MeasurementMethod": {
+      "enum": [
+        "measured_from_grid",
+        "estimated_visually",
+        "not_measurable"
+      ],
+      "title": "MeasurementMethod",
+      "type": "string"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_version": {
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "live",
+            "mock"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_version",
+        "mode"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "PostCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "PostCheck",
+      "type": "object"
+    },
+    "QualityIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "description": "Stable machine code, e.g. BLUR_SEVERE",
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "block"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "description": "Vietnamese message shown to the user",
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "QualityIssue",
+      "type": "object"
+    },
+    "QualityMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "blur_score": {
+          "description": "Variance of Laplacian on normalized grayscale; higher = sharper",
+          "title": "Blur Score",
+          "type": "number"
+        },
+        "brightness_mean": {
+          "description": "0-255",
+          "title": "Brightness Mean",
+          "type": "number"
+        },
+        "contrast_std": {
+          "description": "0-255",
+          "title": "Contrast Std",
+          "type": "number"
+        },
+        "grid_score": {
+          "description": "0-1 heuristic: strength of periodic grid pattern",
+          "title": "Grid Score",
+          "type": "number"
+        },
+        "red_grid_ratio": {
+          "description": "Share of pinkish/red pixels typical of ECG paper",
+          "title": "Red Grid Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "blur_score",
+        "brightness_mean",
+        "contrast_std",
+        "grid_score",
+        "red_grid_ratio"
+      ],
+      "title": "QualityMetrics",
+      "type": "object"
+    },
+    "QualityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pass",
+            "warn",
+            "block"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/QualityIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "metrics": {
+          "$ref": "#/$defs/QualityMetrics"
+        },
+        "requires_user_confirmation": {
+          "description": "Facts the image cannot prove, e.g. paper speed, gain",
+          "items": {
+            "type": "string"
+          },
+          "title": "Requires User Confirmation",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "issues",
+        "metrics",
+        "requires_user_confirmation"
+      ],
+      "title": "QualityReport",
+      "type": "object"
+    },
+    "RedFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "flag": {
+          "title": "Flag",
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "routine",
+            "urgent",
+            "emergent"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        },
+        "advice": {
+          "description": "Always points to real clinical evaluation, never treatment",
+          "title": "Advice",
+          "type": "string"
+        }
+      },
+      "required": [
+        "flag",
+        "urgency",
+        "advice"
+      ],
+      "title": "RedFlag",
+      "type": "object"
+    },
+    "Sex": {
+      "enum": [
+        "male",
+        "female",
+        "other",
+        "unknown"
+      ],
+      "title": "Sex",
+      "type": "string"
+    },
+    "StepFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "$ref": "#/$defs/StepId"
+        },
+        "observation": {
+          "description": "What is actually visible, in Vietnamese, no diagnosis",
+          "title": "Observation",
+          "type": "string"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "interpretation": {
+          "description": "Short interpretation of this step only",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "uncertainty_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why confidence is not high; null if high",
+          "title": "Uncertainty Reason"
+        }
+      },
+      "required": [
+        "step",
+        "observation",
+        "measurements",
+        "interpretation",
+        "confidence",
+        "uncertainty_reason"
+      ],
+      "title": "StepFinding",
+      "type": "object"
+    },
+    "StepId": {
+      "description": "The 8 standard reading steps, in order.",
+      "enum": [
+        "rhythm",
+        "rate",
+        "axis",
+        "p_wave_pr",
+        "qrs",
+        "st_t",
+        "qtc",
+        "territory"
+      ],
+      "title": "StepId",
+      "type": "string"
+    },
+    "VLMAnalysis": {
+      "additionalProperties": false,
+      "description": "Exact structured output required from the vision model (Tier 2).",
+      "properties": {
+        "image_assessment": {
+          "$ref": "#/$defs/ImageAssessment"
+        },
+        "analysis_performed": {
+          "description": "False if image not ECG or not readable",
+          "title": "Analysis Performed",
+          "type": "boolean"
+        },
+        "not_performed_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Not Performed Reason"
+        },
+        "steps": {
+          "description": "Exactly the 8 steps in order when performed, else empty",
+          "items": {
+            "$ref": "#/$defs/StepFinding"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "key_findings": {
+          "items": {
+            "$ref": "#/$defs/KeyFinding"
+          },
+          "title": "Key Findings",
+          "type": "array"
+        },
+        "primary_impression": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Impression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "differentials": {
+          "items": {
+            "$ref": "#/$defs/Differential"
+          },
+          "title": "Differentials",
+          "type": "array"
+        },
+        "must_verify_on_paper": {
+          "items": {
+            "$ref": "#/$defs/VerifyItem"
+          },
+          "title": "Must Verify On Paper",
+          "type": "array"
+        },
+        "red_flags": {
+          "items": {
+            "$ref": "#/$defs/RedFlag"
+          },
+          "title": "Red Flags",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "image_assessment",
+        "analysis_performed",
+        "not_performed_reason",
+        "steps",
+        "key_findings",
+        "primary_impression",
+        "differentials",
+        "must_verify_on_paper",
+        "red_flags",
+        "limitations"
+      ],
+      "title": "VLMAnalysis",
+      "type": "object"
+    },
+    "VerifyItem": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "description": "What the learner must re-measure on the paper ECG",
+          "title": "Item",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "reason"
+      ],
+      "title": "VerifyItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "image_id": {
+      "title": "Image Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/AnalysisStatus"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/ClinicalContext"
+    },
+    "quality_gate": {
+      "$ref": "#/$defs/QualityReport"
+    },
+    "vlm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VLMAnalysis"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "post_checks": {
+      "items": {
+        "$ref": "#/$defs/PostCheck"
+      },
+      "title": "Post Checks",
+      "type": "array"
+    },
+    "digitization": {
+      "$ref": "#/$defs/DigitizationSlot"
+    },
+    "model_info": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelInfo"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "case_id",
+    "image_id",
+    "created_at",
+    "status",
+    "disclaimer",
+    "context",
+    "quality_gate",
+    "vlm",
+    "post_checks",
+    "model_info"
+  ],
+  "title": "AnalysisResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecg-assistant.local/schemas/analysis-result.schema.json"
+}

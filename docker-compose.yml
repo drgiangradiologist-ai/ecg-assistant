@@ -1,0 +1,17 @@
+services:
+  api:
+    build: { context: ., dockerfile: services/api/Dockerfile }
+    env_file: .env
+    environment:
+      ECG_DATA_DIR: /var/lib/ecg
+    volumes: [ecg-data:/var/lib/ecg]
+    ports: ["8000:8000"]
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  ecg-data:

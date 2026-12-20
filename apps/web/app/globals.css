@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ecg-grid: #f4b6b6;
+  --color-ecg-ink: #111827;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
