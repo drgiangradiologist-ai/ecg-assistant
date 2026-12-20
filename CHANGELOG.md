@@ -5,6 +5,23 @@ Không ai ngoài người duyệt chuyên môn được đổi trạng thái san
 
 Người duyệt chuyên môn: _[điền tên, chuyên khoa, cơ sở công tác]_
 
+## [Chưa phát hành] – P3: tài liệu kiến trúc bản máy chủ
+
+Chỉ có tài liệu, không đổi mã: [`docs/05-server-architecture.md`](docs/05-server-architecture.md).
+- Pipeline máy chủ xử lý trong RAM, không lưu ảnh gốc; OCR máy chủ làm lưới an toàn thứ hai.
+- Bộ luật cảnh báo độc lập (tầng 5): không nhận đầu ra VLM, kết quả cuối = luật ∪ AI, AI không xóa hay hạ mức cảnh báo của luật; bất biến được kiểm thử trong CI (kiểm thử thuộc tính, kiểm thử vàng, cấm import).
+- Kế hoạch đánh giá (PTB-XL, ảnh chụp thực tế, tập làm giàu red flag, tập OCR) với ngưỡng nghiệm thu đề xuất.
+- Bảng thời hạn xóa từng loại dữ liệu, audit log chỉ ghi thêm có chuỗi băm.
+- Tuân thủ: ghi nhận Nghị định 13/2023/NĐ-CP đã được thay bằng Luật BVDLCN 91/2025/QH15 và Nghị định 356/2025/NĐ-CP từ 01/01/2026; thêm Luật Trí tuệ nhân tạo 134/2025/QH15 (hiệu lực 01/03/2026).
+
+### Cần người duyệt xác nhận (P3)
+- Ngưỡng của bộ luật khởi đầu (mục 4.4), nhất là nhịp chậm < 40 l/ph và nhịp nhanh > 150 l/ph (chưa có nguồn cụ thể).
+- Ngưỡng nghiệm thu đánh giá (mục 5.2), nhất là sai số đo cho phép.
+
+### Cần pháp chế xác nhận (P3)
+- Khung pháp lý hiện hành và số điều cụ thể (tài liệu dựa trên tóm tắt thứ cấp).
+- Căn cứ xử lý khi người tải ảnh không phải bệnh nhân; CTIA khi gửi ảnh cho Anthropic API; thời hạn thông báo vi phạm; mọi thời hạn lưu; phân loại theo Luật Trí tuệ nhân tạo và quy định phần mềm thiết bị y tế.
+
 ## [Chưa phát hành] – P2: công cụ đo trên ảnh và gợi ý che thông tin
 
 ### Công cụ đo (`apps/web/components/ImageViewer.tsx`)
