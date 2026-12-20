@@ -18,7 +18,7 @@ Người duyệt chuyên môn: _[điền tên, chuyên khoa, cơ sở công tác
 - **Phím tắt**: K kéo, C hiệu chuẩn, M đo khoảng, S đo ST, + / − phóng to/thu nhỏ, 0 vừa khung, [ ] xoay, Z hoàn tác, Esc bỏ điểm đang chọn. Phím tắt không chạy khi đang gõ trong ô nhập.
 
 ### Gợi ý che thông tin bằng OCR (`components/RedactionCanvas.tsx`, `lib/ocr.ts`)
-- Nút "Gợi ý vùng có chữ (OCR)" chạy Tesseract.js (tiếng Việt + tiếng Anh) trong Web Worker **ngay trên trình duyệt**; bộ chạy và dữ liệu ngôn ngữ được tự lưu trữ trong `public/ocr` (sao chép từ npm khi build bằng `scripts/copy-ocr-assets.mjs`), nên ảnh không gửi đi đâu và không gọi CDN.
+- Nút "Gợi ý vùng có chữ (OCR)" chạy Tesseract.js 7 (tiếng Việt + tiếng Anh) trong Web Worker **ngay trên trình duyệt**; bộ chạy và dữ liệu ngôn ngữ được tự lưu trữ trong `public/ocr` (sao chép từ npm khi build bằng `scripts/copy-ocr-assets.mjs`, dữ liệu ngôn ngữ lưu dạng base64 `.txt` để mọi máy chủ tĩnh đều phục vụ được), nên ảnh không gửi đi đâu và không gọi CDN.
 - Gợi ý hiện thành khung cam (nên che) hoặc khung xanh (nhãn chuyển đạo, "25 mm/s", "10 mm/mV": nên giữ). **Không vùng nào bị che cho đến khi người dùng bấm "Che"** từng vùng hoặc "Che tất cả vùng cam"; có thể bỏ qua từng gợi ý; vẫn vẽ tay như cũ.
 - Ảnh xuất ra chỉ gồm ảnh gốc và các vùng đen đã xác nhận (không dính khung gợi ý). Nút tiếp tục ghi rõ số gợi ý chưa xử lý.
 - Lọc gợi ý có độ tin cậy < 45% để giảm nhận nhầm sóng ECG thành chữ.
