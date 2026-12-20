@@ -96,6 +96,16 @@
     "co-ban",
     "doi-chieu"
   ],
+  "reference_answers": {
+    "rhythm": "Nhịp xoang đều: P đồng dạng, dương ở DI và DII, âm ở aVR; mỗi P theo sau bởi một QRS; không có dấu hiệu đảo điện cực tay.",
+    "rate": "Khoảng 72 l/ph (RR ≈ 4 ô lớn ở giấy 25 mm/s: 300 / 4 ≈ 75).",
+    "axis": "Trục bình thường, khoảng +60° (QRS dương ở DI và aVF).",
+    "p_wave_pr": "P < 120 ms và < 2,5 mm ở DII; PR ≈ 160 ms, hằng định; không lớn nhĩ, không block AV, không tiền kích thích.",
+    "qrs": "QRS hẹp ≈ 90 ms; không có Q bệnh lý (chỉ q vách nhỏ ở DI, aVL, V5–V6); không đủ tiêu chuẩn dày thất; chuyển tiếp V3–V4.",
+    "st_t": "ST đẳng điện; T cùng chiều QRS; không có dạng tương đương STEMI.",
+    "qtc": "QTc ≈ 410 ms, trong giới hạn bình thường.",
+    "territory": "ECG 12 chuyển đạo trong giới hạn bình thường: nhịp xoang ≈ 72 l/ph, trục bình thường, không có bất thường khu trú theo vùng."
+  },
   "sources": [
     {
       "name": "PTB-XL (PhysioNet)",

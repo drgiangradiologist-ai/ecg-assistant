@@ -1,0 +1,84 @@
+# CHANGELOG
+
+Mọi nội dung lâm sàng trong dự án đang ở trạng thái **draft** (chưa được duyệt chuyên môn).
+Không ai ngoài người duyệt chuyên môn được đổi trạng thái sang `approved`.
+
+Người duyệt chuyên môn: _[điền tên, chuyên khoa, cơ sở công tác]_
+
+## [Chưa phát hành] – P0: sửa lỗi và nội dung lâm sàng
+
+### Sửa lỗi
+- **Đáp án tham khảo không bao giờ hiện**: checklist nhận prop `reference` nhưng không nơi nào truyền vào.
+  - Thêm trường `reference_answers` (theo id bước: `rhythm`, `rate`, `axis`, `p_wave_pr`, `qrs`, `st_t`, `qtc`, `territory`) vào schema mẫu thư viện
+    (Pydantic `services/api/app/models/library.py`, TS `apps/web/lib/types.ts`, JSON Schema `packages/schemas/library-item.schema.json` sinh lại).
+    Trường là tùy chọn nên `schema_version` vẫn là `1.0.0`.
+  - Bổ sung đáp án tham khảo cho cả 4 mẫu hiện có và truyền vào checklist ở trang chi tiết mẫu (`LibraryDetail`).
+  - Trang "Hướng dẫn đọc" chung không truyền đáp án nên không hiện đáp án tham khảo.
+- Checklist không còn ghi đè tiến độ đã lưu bằng trạng thái rỗng khi tải trang; tiến độ cũ được ghép đúng khi số mục checklist thay đổi.
+
+### Nội dung checklist 8 bước (`apps/web/lib/reading-steps.ts`)
+- Mỗi bước giữ `goal`, `checklist`, `normal`, `pitfalls`, `prompt`, và có thêm `criteria`: danh sách tiêu chuẩn/ngưỡng, **mỗi mục gắn nguồn** và cờ "cần người duyệt xác nhận". Phần này hiện sau khi mở gợi ý, kèm nhãn "Chưa được duyệt chuyên môn".
+- Bước 1: kiểm tra đảo điện cực tay (P âm ở DI, P dương ở aVR), phân biệt với tim sang phải.
+- Bước 3: thêm LAFB, LPFB với ngưỡng trục và hình dạng QRS.
+- Bước 4: số cụ thể cho lớn nhĩ trái (thành phần âm của P ở V1 sâu > 1 mm, rộng > 40 ms; P ≥ 120 ms có khía) và lớn nhĩ phải (P pulmonale).
+- Bước 5: QRS 3 khoảng (< 110 / 110 đến < 120 / ≥ 120 ms); Q bệnh lý theo UDMI-4; Sokolow-Lyon, Cornell (theo giới, lưu ý tuổi); dày thất phải; điện thế thấp; tiêu chuẩn RBBB, LBBB.
+- Bước 6: ngưỡng ST chênh lên theo giới/tuổi ở V2–V3; ST chênh xuống; các dạng tương đương STEMI (T tối cấp, de Winter, Wellens, nhồi máu thành sau, ST chênh lên aVR kèm chênh xuống lan tỏa, Sgarbossa và Smith-Sgarbossa trong LBBB/nhịp máy).
+- Bước 7: một bộ ngưỡng QTc thống nhất theo giới (AHA/ACCF/HRS 2009: ≥ 450 ms nam, ≥ 460 ms nữ; ≤ 390 ms ngắn), QTc > 500 ms nguy cơ cao, QT ngắn, JT khi QRS rộng, phương pháp tiếp tuyến, trung bình nhiều nhịp khi rung nhĩ.
+- Bước 8: thêm V7–V9, V3R–V4R; nhắc ghi V4R, tìm thành sau và block AV khi STEMI thành dưới.
+
+### Chặn gõ bừa và tự đánh giá
+- Câu trả lời tự đọc phải ≥ 8 ký tự **và** ≥ 2 từ khác nhau (`isMeaningfulAnswer`), nên "aaaaaaaa" không mở được gợi ý.
+- Sau khi mở gợi ý, người học tự đánh giá **Đúng / Gần đúng / Sai** cho từng bước; lưu trong localStorage cùng tiến độ (có try/catch), hiện tổng kết ở đầu checklist và nhãn ở từng bước.
+
+### Kết quả phân tích mô phỏng
+- Watermark "MÔ PHỎNG" lặp phủ toàn bộ khu vực kết quả khi `model_info.mode = "mock"`.
+- Ảnh người dùng tải lên **không bao giờ** nhận kết quả mẫu (STEMI):
+  - Bản dùng thử: sau bước chất lượng là màn hình "Chế độ demo: chưa phân tích thật" kèm công cụ đo trên ảnh và checklist 8 bước (không có đáp án).
+  - Bản có máy chủ ở chế độ mock: giao diện cũng chuyển sang màn hình trên thay vì hiện fixture.
+  - Kết quả mẫu chỉ hiện khi bấm "Xem kết quả mẫu", kèm nhãn "ca minh họa có sẵn, không phải ảnh của bạn".
+- Sửa mock cho nhất quán lâm sàng: bỏ mô tả "T dẹt ở DII" trong ca ST chênh lên cấp; QT ghi là kém tin cậy vì ST chênh lên dính vào T, đo thô ở V5
+  (`apps/web/data/analysis-result.example.json`, `packages/schemas/examples/…`, `services/api/app/pipeline/mock_vlm_output.json`).
+
+## Nội dung cần người duyệt xác nhận
+
+Tất cả mục dưới đây đang là draft. Các ngưỡng gắn nhãn "cần người duyệt xác nhận" trong giao diện được đánh dấu ★.
+
+### Nguồn
+- Đề bài yêu cầu Định nghĩa toàn cầu lần 4 (UDMI-4, 2018). **Định nghĩa toàn cầu lần 5 (UDMI-5) đã công bố tháng 8/2026.** Bản tóm tắt cho biết ngưỡng ST chênh lên không đổi và UDMI-5 có thêm phần dấu hiệu ECG của tắc động mạch vành cấp (T tối cấp, de Winter, Wellens…). Mình chưa đọc được nguyên văn phần ECG của UDMI-5, nên checklist vẫn dẫn UDMI-4 và ghi chú UDMI-5 ở chỗ liên quan. Cần người duyệt chọn nguồn chuẩn và đối chiếu bản gốc.
+- Hướng dẫn ACS: dẫn ESC 2023 và ACC/AHA 2025.
+
+### Ngưỡng số
+| Bước | Nội dung | Nguồn | Ghi chú |
+|---|---|---|---|
+| 2 | Nhịp chậm/nhanh xoang < 60 / > 100 l/ph (AHA gợi ý giới hạn dưới 50) ★ | AHA/ACCF/HRS 2007 Part I | Chọn một quy ước |
+| 3 | LAFB: trục −45° đến −90°, qR aVL, đỉnh R aVL ≥ 45 ms, QRS < 120 ms | AHA 2009 Part III | |
+| 3 | LPFB: trục +90° đến +180°, rS DI/aVL, qR DIII/aVF | AHA 2009 Part III | |
+| 4 | Lớn nhĩ trái: P ≥ 120 ms; thành phần âm V1 ≥ 1 mm và ≥ 40 ms ★ | AHA 2009 Part V | Đề bài ghi "> 1 mm, > 40 ms"; bản gốc dùng ≥ — cần thống nhất |
+| 4 | Lớn nhĩ phải: P DII > 2,5 mm; P dương V1/V2 > 1,5 mm ★ | AHA 2009 Part V | |
+| 4 | Block AV độ 1: PR > 200 ms | AHA 2007 Part I | |
+| 5 | QRS < 110 / 110 đến < 120 / ≥ 120 ms | AHA 2009 Part III | |
+| 5 | Q bệnh lý: Q > 20 ms hoặc QS ở V2–V3; Q ≥ 30 ms và ≥ 1 mm ở nhóm khác ★ | UDMI-4 | Đề bài ghi "Q ≥ 20 ms", UDMI-4 ghi "> 0,02 s" |
+| 5 | Sokolow-Lyon ≥ 35 mm; RaVL ≥ 11 mm; ngưỡng tuổi > 35 hay > 40 ★ | AHA 2009 Part V | |
+| 5 | Cornell > 28 mm nam, > 20 mm nữ ★ | AHA 2009 Part V | |
+| 5 | Dày thất phải: R V1 ≥ 7 mm, R/S V1 > 1, trục phải (> 90° hay > 110°), S V5–V6 ≥ 7 mm ★ | AHA 2009 Part V | Chọn bộ tiêu chuẩn |
+| 5 | Điện thế thấp: < 5 mm mọi chuyển đạo chi, < 10 mm mọi chuyển đạo ngực ★ | AHA 2009 Part V | |
+| 6 | ST chênh lên: ≥ 1 mm (trừ V2–V3); V2–V3: ≥ 2 mm nam ≥ 40, ≥ 2,5 mm nam < 40, ≥ 1,5 mm nữ | UDMI-4 (UDMI-5 giữ nguyên) | |
+| 6 | ST chênh xuống ≥ 0,5 mm; T đảo > 1 mm | UDMI-4 | |
+| 6 | Thành sau: V7–V9 ≥ 0,5 mm (≥ 1 mm nam < 40) ★ | UDMI-4, ESC 2023 | |
+| 6 | Thất phải: V3R–V4R ≥ 0,5 mm (≥ 1 mm nam < 30) ★ | UDMI-4 | |
+| 6 | ST chênh xuống ≥ 1 mm ở ≥ 8 chuyển đạo + ST chênh lên aVR/V1 | ESC 2023 | |
+| 6 | de Winter: ST chênh xuống chếch lên 1–3 mm V1–V6, aVR chênh lên 1–2 mm ★ | de Winter 2008 | |
+| 6 | Wellens: ST < 1 mm, T hai pha/đảo sâu V2–V3 ★ | de Zwaan 1982 | |
+| 6 | T tối cấp (định tính) ★ | ESC 2023, UDMI-5 | |
+| 6 | Sgarbossa: 5/3/2 điểm, ≥ 3 điểm | Sgarbossa 1996 | |
+| 6 | Smith-Sgarbossa: ST/S ≤ −0,25 ★ | Smith 2012 | |
+| 7 | QTc kéo dài ≥ 450 ms nam, ≥ 460 ms nữ; QT ngắn ≤ 390 ms | AHA 2009 Part IV | Bộ ngưỡng thống nhất duy nhất trong ứng dụng |
+| 7 | QTc > 500 ms hoặc tăng > 60 ms: nguy cơ xoắn đỉnh cao | AHA/ACCF 2010 | |
+| 7 | Ngưỡng JT/JTc khi QRS rộng ★ | AHA 2009 Part IV | Chưa ghi số, chờ người duyệt |
+| 7 | Hội chứng QT ngắn: QTc ≤ 360 ms + tiêu chí khác; ≤ 320 ms ★ | ESC 2022 VA | |
+| 7 | Rung nhĩ: số nhịp lấy trung bình (5–10) ★ | — | |
+
+### Nội dung khác
+- Đáp án tham khảo (`reference_answers`) của 4 mẫu: nhịp xoang bình thường, rung nhĩ, STEMI thành dưới, tăng kali máu.
+- Mẫu STEMI thành dưới: nhắc thận trọng nitrat/lợi tiểu khi nhồi máu thất phải.
+- Mock kết quả phân tích (ca STEMI thành dưới): mô tả QT kém tin cậy.

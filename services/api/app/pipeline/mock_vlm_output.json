@@ -2,7 +2,21 @@
   "image_assessment": {
     "is_ecg": true,
     "layout": "3x4+1",
-    "leads_visible": ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6", "rhythm_strip"],
+    "leads_visible": [
+      "I",
+      "II",
+      "III",
+      "aVR",
+      "aVL",
+      "aVF",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "rhythm_strip"
+    ],
     "leads_missing_or_unreadable": [],
     "grid_visible": true,
     "calibration_pulse_visible": true,
@@ -10,7 +24,9 @@
     "paper_speed_source": "unknown",
     "gain_mm_mv": 10,
     "gain_source": "calibration_pulse",
-    "artifacts": ["Rung nhẹ đường nền ở V1–V2"],
+    "artifacts": [
+      "Rung nhẹ đường nền ở V1–V2"
+    ],
     "readable_enough": true
   },
   "analysis_performed": true,
@@ -28,7 +44,15 @@
       "step": "rate",
       "observation": "Khoảng RR ≈ 4 ô lớn trên dải nhịp DII.",
       "measurements": [
-        {"name": "heart_rate", "value": 75, "unit": "bpm", "method": "estimated_visually", "leads": ["rhythm_strip"]}
+        {
+          "name": "heart_rate",
+          "value": 75,
+          "unit": "bpm",
+          "method": "estimated_visually",
+          "leads": [
+            "rhythm_strip"
+          ]
+        }
       ],
       "interpretation": "Tần số khoảng 75 l/ph nếu tốc độ giấy là 25 mm/s.",
       "confidence": "moderate",
@@ -38,7 +62,16 @@
       "step": "axis",
       "observation": "QRS dương ưu thế ở DI, âm ưu thế ở aVF và DIII.",
       "measurements": [
-        {"name": "axis", "value": null, "unit": "deg", "method": "not_measurable", "leads": ["I", "aVF"]}
+        {
+          "name": "axis",
+          "value": null,
+          "unit": "deg",
+          "method": "not_measurable",
+          "leads": [
+            "I",
+            "aVF"
+          ]
+        }
       ],
       "interpretation": "Trục có xu hướng lệch trái; cần xem DII để phân biệt lệch trái sinh lý với bệnh lý.",
       "confidence": "moderate",
@@ -48,7 +81,15 @@
       "step": "p_wave_pr",
       "observation": "Sóng P đơn pha ở DII, rộng < 3 ô nhỏ; PR ≈ 4 ô nhỏ.",
       "measurements": [
-        {"name": "PR", "value": 160, "unit": "ms", "method": "estimated_visually", "leads": ["II"]}
+        {
+          "name": "PR",
+          "value": 160,
+          "unit": "ms",
+          "method": "estimated_visually",
+          "leads": [
+            "II"
+          ]
+        }
       ],
       "interpretation": "Sóng P và PR trong giới hạn bình thường.",
       "confidence": "moderate",
@@ -58,7 +99,15 @@
       "step": "qrs",
       "observation": "QRS hẹp ≈ 2 ô nhỏ. Có sóng Q nhỏ ở DIII, aVF (< 1 ô nhỏ). Chuyển tiếp ở V3–V4.",
       "measurements": [
-        {"name": "QRS", "value": 80, "unit": "ms", "method": "estimated_visually", "leads": ["V5"]}
+        {
+          "name": "QRS",
+          "value": 80,
+          "unit": "ms",
+          "method": "estimated_visually",
+          "leads": [
+            "V5"
+          ]
+        }
       ],
       "interpretation": "QRS hẹp, chưa thấy tiêu chuẩn block nhánh hay dày thất.",
       "confidence": "moderate",
@@ -68,8 +117,27 @@
       "step": "st_t",
       "observation": "ST chênh lên ≈ 2 mm ở DII, DIII, aVF (DIII > DII); ST chênh xuống ≈ 1 mm ở aVL và DI.",
       "measurements": [
-        {"name": "ST_elevation", "value": 2, "unit": "mm", "method": "measured_from_grid", "leads": ["II", "III", "aVF"]},
-        {"name": "ST_depression", "value": 1, "unit": "mm", "method": "measured_from_grid", "leads": ["I", "aVL"]}
+        {
+          "name": "ST_elevation",
+          "value": 2,
+          "unit": "mm",
+          "method": "measured_from_grid",
+          "leads": [
+            "II",
+            "III",
+            "aVF"
+          ]
+        },
+        {
+          "name": "ST_depression",
+          "value": 1,
+          "unit": "mm",
+          "method": "measured_from_grid",
+          "leads": [
+            "I",
+            "aVL"
+          ]
+        }
       ],
       "interpretation": "ST chênh lên vùng dưới kèm soi gương ở aVL.",
       "confidence": "moderate",
@@ -77,15 +145,39 @@
     },
     {
       "step": "qtc",
-      "observation": "QT ở DII ≈ 9 ô nhỏ, RR ≈ 20 ô nhỏ.",
+      "observation": "ST chênh lên ở DII, DIII, aVF dính liền vào sóng T nên khó xác định điểm kết thúc T ở các chuyển đạo dưới. Ước lượng thô ở V5: QT ≈ 9 ô nhỏ, RR ≈ 20 ô nhỏ.",
       "measurements": [
-        {"name": "QT", "value": 360, "unit": "ms", "method": "estimated_visually", "leads": ["II"]},
-        {"name": "RR", "value": 800, "unit": "ms", "method": "estimated_visually", "leads": ["II"]},
-        {"name": "QTc_Bazett", "value": 402, "unit": "ms", "method": "estimated_visually", "leads": ["II"]}
+        {
+          "name": "QT",
+          "value": 360,
+          "unit": "ms",
+          "method": "estimated_visually",
+          "leads": [
+            "V5"
+          ]
+        },
+        {
+          "name": "RR",
+          "value": 800,
+          "unit": "ms",
+          "method": "estimated_visually",
+          "leads": [
+            "V5"
+          ]
+        },
+        {
+          "name": "QTc_Bazett",
+          "value": 402,
+          "unit": "ms",
+          "method": "estimated_visually",
+          "leads": [
+            "V5"
+          ]
+        }
       ],
-      "interpretation": "QTc trong giới hạn bình thường.",
+      "interpretation": "QTc ước tính ≈ 400 ms nhưng KÉM TIN CẬY; không dùng giá trị này để kết luận.",
       "confidence": "low",
-      "uncertainty_reason": "Điểm kết thúc sóng T khó xác định do T dẹt ở DII; tốc độ giấy chưa xác nhận."
+      "uncertainty_reason": "ST chênh lên dính vào sóng T làm điểm kết thúc T khó xác định; tốc độ giấy chưa xác nhận."
     },
     {
       "step": "territory",
@@ -97,8 +189,23 @@
     }
   ],
   "key_findings": [
-    {"finding": "ST chênh lên vùng dưới", "leads": ["II", "III", "aVF"], "evidence": "≈ 2 mm so với đường đẳng điện TP ở 3 chuyển đạo liên tiếp"},
-    {"finding": "ST chênh xuống soi gương", "leads": ["I", "aVL"], "evidence": "≈ 1 mm, rõ nhất ở aVL"}
+    {
+      "finding": "ST chênh lên vùng dưới",
+      "leads": [
+        "II",
+        "III",
+        "aVF"
+      ],
+      "evidence": "≈ 2 mm so với đường đẳng điện TP ở 3 chuyển đạo liên tiếp"
+    },
+    {
+      "finding": "ST chênh xuống soi gương",
+      "leads": [
+        "I",
+        "aVL"
+      ],
+      "evidence": "≈ 1 mm, rõ nhất ở aVL"
+    }
   ],
   "primary_impression": {
     "label": "Gợi ý: hình ảnh phù hợp với tổn thương cơ tim cấp vùng dưới (dạng STEMI thành dưới)",
@@ -108,24 +215,48 @@
   "differentials": [
     {
       "diagnosis": "Viêm màng ngoài tim cấp",
-      "supporting": ["ST chênh lên"],
-      "against": ["Có soi gương ở aVL", "ST chênh không lan tỏa", "Không thấy PR chênh xuống"],
+      "supporting": [
+        "ST chênh lên"
+      ],
+      "against": [
+        "Có soi gương ở aVL",
+        "ST chênh không lan tỏa",
+        "Không thấy PR chênh xuống"
+      ],
       "confidence": "low"
     },
     {
       "diagnosis": "Tái cực sớm lành tính",
-      "supporting": ["Người trẻ có thể có ST chênh lên nhẹ"],
-      "against": ["Có soi gương", "Khu trú vùng dưới"],
+      "supporting": [
+        "Người trẻ có thể có ST chênh lên nhẹ"
+      ],
+      "against": [
+        "Có soi gương",
+        "Khu trú vùng dưới"
+      ],
       "confidence": "low"
     }
   ],
   "must_verify_on_paper": [
-    {"item": "Xác nhận tốc độ giấy (25 hay 50 mm/s)", "reason": "Mọi phép đo thời gian và tần số phụ thuộc vào thông số này."},
-    {"item": "Đo lại mức ST chênh ở DII, DIII, aVF so với đoạn PR/TP", "reason": "Đường nền dao động nhẹ, quyết định gợi ý chính."},
-    {"item": "Đo lại QT ở chuyển đạo có T rõ nhất (V5)", "reason": "T dẹt ở DII khiến điểm kết thúc T khó xác định."}
+    {
+      "item": "Xác nhận tốc độ giấy (25 hay 50 mm/s)",
+      "reason": "Mọi phép đo thời gian và tần số phụ thuộc vào thông số này."
+    },
+    {
+      "item": "Đo lại mức ST chênh ở DII, DIII, aVF so với đoạn PR/TP",
+      "reason": "Đường nền dao động nhẹ, quyết định gợi ý chính."
+    },
+    {
+      "item": "Đo lại QT ở chuyển đạo có T tách rõ khỏi đoạn ST (ví dụ V5), dùng phương pháp tiếp tuyến",
+      "reason": "Ở chuyển đạo dưới, ST chênh lên dính vào T nên QT kém tin cậy."
+    }
   ],
   "red_flags": [
-    {"flag": "Hình ảnh gợi ý STEMI thành dưới", "urgency": "emergent", "advice": "Nếu đây là ca bệnh thực, cần bác sĩ đánh giá lâm sàng ngay và đối chiếu ECG gốc/ECG lặp lại theo quy trình cấp cứu của cơ sở."}
+    {
+      "flag": "Hình ảnh gợi ý STEMI thành dưới",
+      "urgency": "emergent",
+      "advice": "Nếu đây là ca bệnh thực, cần bác sĩ đánh giá lâm sàng ngay và đối chiếu ECG gốc/ECG lặp lại theo quy trình cấp cứu của cơ sở."
+    }
   ],
   "limitations": [
     "KẾT QUẢ MÔ PHỎNG (mock mode): không phải phân tích ảnh thật.",

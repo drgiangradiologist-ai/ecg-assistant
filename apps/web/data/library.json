@@ -21,21 +21,69 @@
       }
     ],
     "parameters": {
-      "rate_bpm": {"min": 60, "max": 100, "typical": 72},
-      "pr_ms": {"min": 120, "max": 200, "typical": 160},
-      "qrs_ms": {"min": 70, "max": 110, "typical": 90},
-      "qtc_ms": {"min": 350, "max": 450, "typical": 410},
-      "axis_deg": {"min": -30, "max": 90, "typical": 60},
+      "rate_bpm": {
+        "min": 60,
+        "max": 100,
+        "typical": 72
+      },
+      "pr_ms": {
+        "min": 120,
+        "max": 200,
+        "typical": 160
+      },
+      "qrs_ms": {
+        "min": 70,
+        "max": 110,
+        "typical": 90
+      },
+      "qtc_ms": {
+        "min": 350,
+        "max": 450,
+        "typical": 410
+      },
+      "axis_deg": {
+        "min": -30,
+        "max": 90,
+        "typical": 60
+      },
       "rhythm": "Xoang, đều"
     },
     "key_features": [
-      {"feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS", "leads": ["II", "aVR"], "is_mandatory": true},
-      {"feature": "PR 120–200 ms và hằng định", "leads": ["II"], "is_mandatory": true},
-      {"feature": "QRS hẹp < 110 ms, chuyển tiếp V3–V4", "leads": ["V3", "V4"], "is_mandatory": true},
-      {"feature": "ST đẳng điện, T cùng chiều QRS (trừ aVR, có thể V1, DIII)", "leads": [], "is_mandatory": true}
+      {
+        "feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS",
+        "leads": [
+          "II",
+          "aVR"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "PR 120–200 ms và hằng định",
+        "leads": [
+          "II"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "QRS hẹp < 110 ms, chuyển tiếp V3–V4",
+        "leads": [
+          "V3",
+          "V4"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "ST đẳng điện, T cùng chiều QRS (trừ aVR, có thể V1, DIII)",
+        "leads": [],
+        "is_mandatory": true
+      }
     ],
     "differentials": [
-      {"diagnosis": "Nhịp nhĩ lạc chỗ", "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).", "related_slug": null}
+      {
+        "diagnosis": "Nhịp nhĩ lạc chỗ",
+        "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).",
+        "related_slug": null
+      }
     ],
     "teaching_points": [
       "Luôn xác định nhịp và tần số trước khi tìm bất thường hình thái.",
@@ -45,7 +93,20 @@
       "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc dextrocardia."
     ],
     "clinical_relevance": null,
-    "tags": ["co-ban", "doi-chieu"],
+    "tags": [
+      "co-ban",
+      "doi-chieu"
+    ],
+    "reference_answers": {
+      "rhythm": "Nhịp xoang đều: P đồng dạng, dương ở DI và DII, âm ở aVR; mỗi P theo sau bởi một QRS; không có dấu hiệu đảo điện cực tay.",
+      "rate": "Khoảng 72 l/ph (RR ≈ 4 ô lớn ở giấy 25 mm/s: 300 / 4 ≈ 75).",
+      "axis": "Trục bình thường, khoảng +60° (QRS dương ở DI và aVF).",
+      "p_wave_pr": "P < 120 ms và < 2,5 mm ở DII; PR ≈ 160 ms, hằng định; không lớn nhĩ, không block AV, không tiền kích thích.",
+      "qrs": "QRS hẹp ≈ 90 ms; không có Q bệnh lý (chỉ q vách nhỏ ở DI, aVL, V5–V6); không đủ tiêu chuẩn dày thất; chuyển tiếp V3–V4.",
+      "st_t": "ST đẳng điện; T cùng chiều QRS; không có dạng tương đương STEMI.",
+      "qtc": "QTc ≈ 410 ms, trong giới hạn bình thường.",
+      "territory": "ECG 12 chuyển đạo trong giới hạn bình thường: nhịp xoang ≈ 72 l/ph, trục bình thường, không có bất thường khu trú theo vùng."
+    },
     "sources": [
       {
         "name": "PTB-XL (PhysioNet)",
@@ -56,7 +117,12 @@
         "modifications": "Ảnh dựng lại từ tín hiệu số; bản placeholder cho tới khi dựng xong."
       }
     ],
-    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."}
+    "review": {
+      "status": "draft",
+      "reviewed_by": [],
+      "reviewed_at": null,
+      "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."
+    }
   },
   {
     "schema_version": "1.0.0",
@@ -80,22 +146,61 @@
       }
     ],
     "parameters": {
-      "rate_bpm": {"min": 60, "max": 180, "typical": 120},
+      "rate_bpm": {
+        "min": 60,
+        "max": 180,
+        "typical": 120
+      },
       "pr_ms": null,
-      "qrs_ms": {"min": 70, "max": 110, "typical": 90},
+      "qrs_ms": {
+        "min": 70,
+        "max": 110,
+        "typical": 90
+      },
       "qtc_ms": null,
       "axis_deg": null,
       "rhythm": "Không đều hoàn toàn"
     },
     "key_features": [
-      {"feature": "RR không đều, không theo quy luật", "leads": ["rhythm_strip"], "is_mandatory": true},
-      {"feature": "Không có sóng P rõ ràng", "leads": ["II", "V1"], "is_mandatory": true},
-      {"feature": "Sóng f (đường nền lăn tăn) rõ nhất ở V1", "leads": ["V1"], "is_mandatory": false}
+      {
+        "feature": "RR không đều, không theo quy luật",
+        "leads": [
+          "rhythm_strip"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "Không có sóng P rõ ràng",
+        "leads": [
+          "II",
+          "V1"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "Sóng f (đường nền lăn tăn) rõ nhất ở V1",
+        "leads": [
+          "V1"
+        ],
+        "is_mandatory": false
+      }
     ],
     "differentials": [
-      {"diagnosis": "Cuồng nhĩ dẫn truyền thay đổi", "how_to_distinguish": "Sóng F răng cưa đều ~300/ph ở DII, DIII, aVF.", "related_slug": null},
-      {"diagnosis": "Nhịp nhanh nhĩ đa ổ", "how_to_distinguish": "Có ≥ 3 hình dạng sóng P khác nhau, đường nền đẳng điện giữa các P.", "related_slug": null},
-      {"diagnosis": "Nhịp xoang có ngoại tâm thu nhĩ dày", "how_to_distinguish": "Vẫn thấy P xoang đi trước phần lớn QRS.", "related_slug": "nhip-xoang-binh-thuong"}
+      {
+        "diagnosis": "Cuồng nhĩ dẫn truyền thay đổi",
+        "how_to_distinguish": "Sóng F răng cưa đều ~300/ph ở DII, DIII, aVF.",
+        "related_slug": null
+      },
+      {
+        "diagnosis": "Nhịp nhanh nhĩ đa ổ",
+        "how_to_distinguish": "Có ≥ 3 hình dạng sóng P khác nhau, đường nền đẳng điện giữa các P.",
+        "related_slug": null
+      },
+      {
+        "diagnosis": "Nhịp xoang có ngoại tâm thu nhĩ dày",
+        "how_to_distinguish": "Vẫn thấy P xoang đi trước phần lớn QRS.",
+        "related_slug": "nhip-xoang-binh-thuong"
+      }
     ],
     "teaching_points": [
       "Với nhịp không đều, tính tần số bằng cách đếm QRS trong 10 giây × 6.",
@@ -105,7 +210,19 @@
       "Nhiễu run cơ có thể giả sóng f: kiểm tra xem RR có thực sự không đều."
     ],
     "clinical_relevance": "Liên quan nguy cơ huyết khối tắc mạch; đánh giá lâm sàng theo hướng dẫn hiện hành.",
-    "tags": ["roi-loan-nhip"],
+    "tags": [
+      "roi-loan-nhip"
+    ],
+    "reference_answers": {
+      "rhythm": "Không đều hoàn toàn (irregularly irregular), không có sóng P rõ; sóng f lăn tăn rõ nhất ở V1: rung nhĩ.",
+      "rate": "Tần số thất trung bình ≈ 120 l/ph, tính bằng số QRS trong 10 giây × 6; không dùng 300 / số ô lớn vì RR không đều.",
+      "axis": "Trục không phải điểm mấu chốt của mẫu này; đánh giá như mọi ECG khác.",
+      "p_wave_pr": "Không có sóng P nên không đo được PR; thay vào đó là sóng f.",
+      "qrs": "QRS hẹp ≈ 90 ms. Một nhịp QRS rộng xen kẽ có thể là dẫn truyền lệch hướng (hiện tượng Ashman), cần phân biệt với ngoại tâm thu thất.",
+      "st_t": "Có thể có ST-T thay đổi không đặc hiệu do tần số nhanh hoặc thuốc (digoxin); đánh giá thận trọng, không kết luận thiếu máu chỉ từ ECG này.",
+      "qtc": "Không tính QTc tin cậy từ một nhịp; nếu cần, lấy trung bình QT và RR của nhiều nhịp liên tiếp.",
+      "territory": "Rung nhĩ đáp ứng thất nhanh (≈ 120 l/ph), QRS hẹp, không có bất thường khu trú theo vùng."
+    },
     "sources": [
       {
         "name": "PTB-XL (PhysioNet)",
@@ -116,7 +233,12 @@
         "modifications": "Placeholder."
       }
     ],
-    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+    "review": {
+      "status": "draft",
+      "reviewed_by": [],
+      "reviewed_at": null,
+      "notes": null
+    }
   },
   {
     "schema_version": "1.0.0",
@@ -140,7 +262,11 @@
       }
     ],
     "parameters": {
-      "rate_bpm": {"min": 50, "max": 110, "typical": 75},
+      "rate_bpm": {
+        "min": 50,
+        "max": 110,
+        "typical": 75
+      },
       "pr_ms": null,
       "qrs_ms": null,
       "qtc_ms": null,
@@ -148,13 +274,43 @@
       "rhythm": "Thường là xoang; có thể kèm block AV"
     },
     "key_features": [
-      {"feature": "ST chênh lên ≥ 1 mm ở ≥ 2 chuyển đạo dưới liên tiếp", "leads": ["II", "III", "aVF"], "is_mandatory": true},
-      {"feature": "ST chênh xuống soi gương ở aVL (± DI)", "leads": ["aVL", "I"], "is_mandatory": false},
-      {"feature": "ST chênh ở DIII > DII gợi ý thủ phạm động mạch vành phải", "leads": ["II", "III"], "is_mandatory": false}
+      {
+        "feature": "ST chênh lên ≥ 1 mm ở ≥ 2 chuyển đạo dưới liên tiếp",
+        "leads": [
+          "II",
+          "III",
+          "aVF"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "ST chênh xuống soi gương ở aVL (± DI)",
+        "leads": [
+          "aVL",
+          "I"
+        ],
+        "is_mandatory": false
+      },
+      {
+        "feature": "ST chênh ở DIII > DII gợi ý thủ phạm động mạch vành phải",
+        "leads": [
+          "II",
+          "III"
+        ],
+        "is_mandatory": false
+      }
     ],
     "differentials": [
-      {"diagnosis": "Viêm màng ngoài tim", "how_to_distinguish": "ST chênh lan tỏa, lõm, PR chênh xuống, không soi gương (trừ aVR, V1).", "related_slug": null},
-      {"diagnosis": "Tái cực sớm lành tính", "how_to_distinguish": "Thường ở chuyển đạo ngực, có khía J, không soi gương, ổn định theo thời gian.", "related_slug": null}
+      {
+        "diagnosis": "Viêm màng ngoài tim",
+        "how_to_distinguish": "ST chênh lan tỏa, lõm, PR chênh xuống, không soi gương (trừ aVR, V1).",
+        "related_slug": null
+      },
+      {
+        "diagnosis": "Tái cực sớm lành tính",
+        "how_to_distinguish": "Thường ở chuyển đạo ngực, có khía J, không soi gương, ổn định theo thời gian.",
+        "related_slug": null
+      }
     ],
     "teaching_points": [
       "Làm V4R khi nghi nhồi máu thất phải; ghi V7–V9 khi ST chênh xuống V1–V3.",
@@ -164,7 +320,20 @@
       "Bỏ sót soi gương nhẹ ở aVL – đôi khi là dấu hiệu sớm nhất."
     ],
     "clinical_relevance": "Hình ảnh cần đánh giá lâm sàng cấp cứu ngay theo quy trình của cơ sở.",
-    "tags": ["cap-cuu", "thieu-mau"],
+    "tags": [
+      "cap-cuu",
+      "thieu-mau"
+    ],
+    "reference_answers": {
+      "rhythm": "Nhịp xoang đều. Luôn tìm block AV đi kèm (thường gặp khi thủ phạm là động mạch vành phải).",
+      "rate": "Khoảng 75 l/ph. Nhịp chậm xoang hoặc block AV có thể xuất hiện trong nhồi máu thành dưới.",
+      "axis": "Trục bình thường hoặc lệch trái nhẹ; khi có Q thành dưới, trục có thể lệch trái.",
+      "p_wave_pr": "P và PR bình thường ở mẫu này; cần theo dõi block AV độ 1, Mobitz I hoặc block AV độ 3.",
+      "qrs": "QRS hẹp; Q ở DII, DIII, aVF có thể xuất hiện khi nhồi máu tiến triển.",
+      "st_t": "ST chênh lên ≈ 2 mm ở DII, DIII, aVF (DIII > DII), soi gương ST chênh xuống ở aVL và DI: đủ ngưỡng ≥ 1 mm ở ≥ 2 chuyển đạo liền kề. Kiểm tra ST chênh xuống ở V1–V3 (gợi ý lan thành sau).",
+      "qtc": "QT kém tin cậy vì ST chênh lên dính vào sóng T; QTc không phải thông số quyết định ở mẫu này.",
+      "territory": "STEMI thành dưới; DIII > DII kèm soi gương aVL gợi ý thủ phạm động mạch vành phải. Ghi V4R: ST chênh lên gợi ý nhồi máu thất phải (thận trọng nitrat, lợi tiểu vì phụ thuộc tiền tải). Ghi V7–V9 nếu ST chênh xuống V1–V3 (nghĩ thành sau). Theo dõi block AV."
+    },
     "sources": [
       {
         "name": "PTB-XL (PhysioNet)",
@@ -175,7 +344,12 @@
         "modifications": "Placeholder."
       }
     ],
-    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+    "review": {
+      "status": "draft",
+      "reviewed_by": [],
+      "reviewed_at": null,
+      "notes": null
+    }
   },
   {
     "schema_version": "1.0.0",
@@ -200,20 +374,54 @@
     ],
     "parameters": {
       "rate_bpm": null,
-      "pr_ms": {"min": 160, "max": 300, "typical": null},
-      "qrs_ms": {"min": 90, "max": 200, "typical": null},
+      "pr_ms": {
+        "min": 160,
+        "max": 300,
+        "typical": null
+      },
+      "qrs_ms": {
+        "min": 90,
+        "max": 200,
+        "typical": null
+      },
       "qtc_ms": null,
       "axis_deg": null,
       "rhythm": "Thay đổi theo mức độ"
     },
     "key_features": [
-      {"feature": "Sóng T cao, nhọn, đáy hẹp, đối xứng", "leads": ["V2", "V3", "V4"], "is_mandatory": true},
-      {"feature": "P dẹt hoặc mất, PR kéo dài", "leads": ["II"], "is_mandatory": false},
-      {"feature": "QRS giãn rộng, có thể hòa với T thành dạng sin", "leads": [], "is_mandatory": false}
+      {
+        "feature": "Sóng T cao, nhọn, đáy hẹp, đối xứng",
+        "leads": [
+          "V2",
+          "V3",
+          "V4"
+        ],
+        "is_mandatory": true
+      },
+      {
+        "feature": "P dẹt hoặc mất, PR kéo dài",
+        "leads": [
+          "II"
+        ],
+        "is_mandatory": false
+      },
+      {
+        "feature": "QRS giãn rộng, có thể hòa với T thành dạng sin",
+        "leads": [],
+        "is_mandatory": false
+      }
     ],
     "differentials": [
-      {"diagnosis": "Sóng T tối cấp trong nhồi máu", "how_to_distinguish": "T cao nhưng đáy rộng, khu trú theo vùng động mạch, có thể kèm ST chênh.", "related_slug": "stemi-thanh-duoi"},
-      {"diagnosis": "Biến thể bình thường ở người trẻ", "how_to_distinguish": "T cao nhưng không nhọn đáy hẹp, PR/QRS bình thường.", "related_slug": null}
+      {
+        "diagnosis": "Sóng T tối cấp trong nhồi máu",
+        "how_to_distinguish": "T cao nhưng đáy rộng, khu trú theo vùng động mạch, có thể kèm ST chênh.",
+        "related_slug": "stemi-thanh-duoi"
+      },
+      {
+        "diagnosis": "Biến thể bình thường ở người trẻ",
+        "how_to_distinguish": "T cao nhưng không nhọn đáy hẹp, PR/QRS bình thường.",
+        "related_slug": null
+      }
     ],
     "teaching_points": [
       "ECG không nhạy để loại trừ tăng kali: ECG bình thường không loại trừ kali cao."
@@ -222,7 +430,20 @@
       "Nhầm QRS rộng do tăng kali với nhịp nhanh thất."
     ],
     "clinical_relevance": "Có thể đe dọa tính mạng; cần xét nghiệm và đánh giá lâm sàng khẩn.",
-    "tags": ["dien-giai", "cap-cuu"],
+    "tags": [
+      "dien-giai",
+      "cap-cuu"
+    ],
+    "reference_answers": {
+      "rhythm": "Giai đoạn sớm thường vẫn nhịp xoang; giai đoạn nặng P dẹt hoặc mất, có thể nhịp chậm, nhịp bộ nối hoặc nhịp thoát.",
+      "rate": "Không đặc hiệu; nhịp chậm gợi ý giai đoạn nặng.",
+      "axis": "Không đặc hiệu; trục có thể thay đổi khi QRS giãn rộng.",
+      "p_wave_pr": "PR kéo dài, P dẹt rồi mất khi kali tăng cao hơn.",
+      "qrs": "QRS giãn rộng dần; giai đoạn muộn QRS hòa với T thành dạng sóng sin.",
+      "st_t": "Sóng T cao, nhọn, đáy hẹp, đối xứng, rõ nhất ở V2–V4. Khác T tối cấp: T tối cấp đáy rộng, khu trú theo vùng động mạch vành.",
+      "qtc": "QT thường bình thường hoặc ngắn ở giai đoạn T nhọn.",
+      "territory": "Biến đổi lan tỏa, không theo vùng động mạch vành: gợi ý tăng kali máu; cần xét nghiệm kali khẩn và đối chiếu lâm sàng."
+    },
     "sources": [
       {
         "name": "PTB-XL (PhysioNet)",
@@ -233,6 +454,11 @@
         "modifications": "Placeholder."
       }
     ],
-    "review": {"status": "draft", "reviewed_by": [], "reviewed_at": null, "notes": null}
+    "review": {
+      "status": "draft",
+      "reviewed_by": [],
+      "reviewed_at": null,
+      "notes": null
+    }
   }
 ]

@@ -71,6 +71,19 @@ class DifferentialEntry(_M):
     related_slug: str | None = None
 
 
+class ReferenceAnswers(_M):
+    """Reference answers for the 8-step reading checklist, keyed by step id (see StepId)."""
+
+    rhythm: str | None = None
+    rate: str | None = None
+    axis: str | None = None
+    p_wave_pr: str | None = None
+    qrs: str | None = None
+    st_t: str | None = None
+    qtc: str | None = None
+    territory: str | None = None
+
+
 class Source(_M):
     name: str
     url: HttpUrl | None = None
@@ -105,5 +118,8 @@ class LibraryItem(_M):
     pitfalls: list[str]
     clinical_relevance: str | None = None
     tags: list[str] = Field(default_factory=list)
+    reference_answers: ReferenceAnswers | None = Field(
+        default=None, description="Reference answer per checklist step, shown after the learner reveals hints"
+    )
     sources: list[Source] = Field(min_length=1)
     review: Review

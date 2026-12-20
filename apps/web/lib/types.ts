@@ -10,6 +10,9 @@ export type Confidence = "low" | "moderate" | "high";
 export type StepId =
   | "rhythm" | "rate" | "axis" | "p_wave_pr" | "qrs" | "st_t" | "qtc" | "territory";
 
+/** Đáp án tham khảo theo id bước của checklist 8 bước. */
+export type ReferenceAnswers = Partial<Record<StepId, string>>;
+
 export type MeasurementMethod = "measured_from_grid" | "estimated_visually" | "not_measurable";
 
 export interface Measurement {
@@ -155,6 +158,8 @@ export interface LibraryItem {
   pitfalls: string[];
   clinical_relevance: string | null;
   tags: string[];
+  /** Đáp án tham khảo cho checklist 8 bước, hiện sau khi người học mở gợi ý từng bước. */
+  reference_answers?: ReferenceAnswers | null;
   sources: {
     name: string; url: string | null; license: string; attribution: string;
     retrieved_at: string | null; modifications: string | null;

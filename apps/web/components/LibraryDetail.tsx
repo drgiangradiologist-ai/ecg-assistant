@@ -28,7 +28,7 @@ export default function LibraryDetail({ item, renderLink }: Props) {
         <p className="mt-2 max-w-3xl">{item.summary}</p>
         {item.review.status !== "approved" && (
           <p className="mt-2 rounded bg-amber-100 p-2 text-sm text-amber-900">
-            Nội dung đang ở trạng thái “{item.review.status}”, chưa được bác sĩ chuyên khoa duyệt.
+            <strong>Chưa được duyệt chuyên môn.</strong> Nội dung đang ở trạng thái “{item.review.status}”, chưa được bác sĩ chuyên khoa xác nhận.
           </p>
         )}
       </header>
@@ -87,7 +87,7 @@ export default function LibraryDetail({ item, renderLink }: Props) {
 
       <section>
         <h2 className="mb-2 font-semibold">Tự luyện với mẫu này</h2>
-        <ReadingChecklist storageKey={`ecg-checklist-${item.slug}`} />
+        <ReadingChecklist key={item.slug} storageKey={`ecg-checklist-${item.slug}`} reference={item.reference_answers ?? undefined} />
       </section>
 
       <footer className="rounded-xl border bg-slate-100 p-4 text-xs text-slate-600">
