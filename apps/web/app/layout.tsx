@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 const NAV = [
   { href: "/guide", label: "Hướng dẫn đọc" },
   { href: "/library", label: "Thư viện mẫu" },
+  { href: "/quiz", label: "Quiz" },
   { href: "/analyze", label: "Phân tích ảnh" },
 ];
 

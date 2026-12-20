@@ -48,6 +48,10 @@ function MeasurementChip({ m }: { m: Measurement }) {
   );
 }
 
+// Tiled "MÔ PHỎNG" watermark covering the whole result area (mock/simulated results only).
+const WATERMARK_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320"><text x="260" y="175" text-anchor="middle" transform="rotate(-28 260 160)" font-family="Arial, sans-serif" font-size="76" font-weight="700" fill="rgb(225,29,72)" fill-opacity="0.13">MÔ PHỎNG</text></svg>`;
+const WATERMARK_BG = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(WATERMARK_SVG)}")`;
+
 export default function AnalysisResultView({ result }: { result: AnalysisResult }) {
   const [showImpression, setShowImpression] = useState(false);
   const [verified, setVerified] = useState<Record<number, boolean>>({});
@@ -62,8 +66,18 @@ export default function AnalysisResultView({ result }: { result: AnalysisResult 
   const gain = ia?.gain_mm_mv ?? result.context.gain_mm_mv;
   const gainSource = ia?.gain_mm_mv ? SOURCE_LABEL[ia.gain_source] : gain ? SOURCE_LABEL.user_provided : SOURCE_LABEL.unknown;
 
+  const simulated = result.model_info?.mode === "mock";
+
   return (
-    <article className="space-y-6" aria-label="Kết quả phân tích ECG">
+    <article className="relative space-y-6" aria-label={simulated ? "Kết quả phân tích ECG mô phỏng" : "Kết quả phân tích ECG"}>
+      {simulated && (
+        <div
+          aria-hidden
+          data-testid="simulated-watermark"
+          className="pointer-events-none absolute inset-0 z-20 select-none rounded-lg"
+          style={{ backgroundImage: WATERMARK_BG, backgroundRepeat: "repeat" }}
+        />
+      )}
       {/* Disclaimer is part of the result itself, not only the page chrome. */}
       <div className="rounded-lg border-2 border-amber-400 bg-amber-50 p-3 text-sm text-amber-900">
         <strong>Chỉ dùng cho học tập.</strong> {result.disclaimer}

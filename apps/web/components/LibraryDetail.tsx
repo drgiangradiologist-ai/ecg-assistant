@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import ImageViewer from "./ImageViewer";
 import ReadingChecklist from "./ReadingChecklist";
 import { asset } from "@/lib/demo";
-import { CATEGORY_LABEL } from "@/lib/labels";
+import { CATEGORY_LABEL, DIFFICULTY_LABEL, isPlaceholderImage, tagLabel } from "@/lib/labels";
 import type { LibraryItem, Range } from "@/lib/types";
 
 const fmt = (r: Range | null | undefined, unit: string) => {
@@ -22,17 +22,24 @@ export default function LibraryDetail({ item, renderLink }: Props) {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-sm text-slate-500">{CATEGORY_LABEL[item.category]}{item.subcategory ? ` · ${item.subcategory}` : ""}</p>
+        <p className="text-sm text-slate-500">
+          {CATEGORY_LABEL[item.category]}{item.subcategory ? ` · ${item.subcategory}` : ""} · {DIFFICULTY_LABEL[item.difficulty]}
+        </p>
         <h1 className="text-2xl font-bold">{item.title_vi}</h1>
         <p className="italic text-slate-500">{item.title_en}</p>
         <p className="mt-2 max-w-3xl">{item.summary}</p>
         {item.review.status !== "approved" && (
           <p className="mt-2 rounded bg-amber-100 p-2 text-sm text-amber-900">
-            Nội dung đang ở trạng thái “{item.review.status}”, chưa được bác sĩ chuyên khoa duyệt.
+            <strong>Chưa được duyệt chuyên môn.</strong> Nội dung đang ở trạng thái “{item.review.status}”, chưa được bác sĩ chuyên khoa xác nhận.
           </p>
         )}
       </header>
 
+      {img && isPlaceholderImage(img.src) && (
+        <p className="rounded-md border border-slate-300 bg-slate-100 p-2 text-sm text-slate-700">
+          <strong>Ảnh minh họa</strong> chung, không phải ECG thật của mẫu này. Hãy đọc theo phần mô tả, thông số và dấu hiệu mấu chốt bên dưới.
+        </p>
+      )}
       {img && (
         <ImageViewer src={asset(img.src)} alt={img.alt} width={img.width} height={img.height} paperSpeed={img.paper_speed_mm_s} gain={img.gain_mm_mv} />
       )}
@@ -87,11 +94,28 @@ export default function LibraryDetail({ item, renderLink }: Props) {
 
       <section>
         <h2 className="mb-2 font-semibold">Tự luyện với mẫu này</h2>
-        <ReadingChecklist storageKey={`ecg-checklist-${item.slug}`} />
+        <ReadingChecklist key={item.slug} storageKey={`ecg-checklist-${item.slug}`} reference={item.reference_answers ?? undefined} />
       </section>
 
+      {item.clinical_relevance && (
+        <p className="rounded-xl border bg-white p-4 text-sm"><strong>Ý nghĩa lâm sàng: </strong>{item.clinical_relevance}</p>
+      )}
+
+      {item.tags.length > 0 && (
+        <p className="flex flex-wrap gap-1 text-xs">
+          {item.tags.map((t) => <span key={t} className="rounded bg-slate-200 px-2 py-0.5">{tagLabel(t)}</span>)}
+        </p>
+      )}
+
+      {item.references && item.references.length > 0 && (
+        <section className="rounded-xl border bg-white p-4 text-sm">
+          <h2 className="font-semibold">Tài liệu tham khảo</h2>
+          <ol className="mt-2 ml-5 list-decimal space-y-1 text-slate-700">{item.references.map((r) => <li key={r}>{r}</li>)}</ol>
+        </section>
+      )}
+
       <footer className="rounded-xl border bg-slate-100 p-4 text-xs text-slate-600">
-        <h2 className="font-semibold">Nguồn & bản quyền</h2>
+        <h2 className="font-semibold">Nguồn ảnh & bản quyền</h2>
         {item.sources.map((s) => (
           <p key={s.name}>
             {s.attribution} Giấy phép: {s.license}.{" "}

@@ -4,12 +4,18 @@ import { useEffect, useState } from "react";
 import AnalysisResultView from "./AnalysisResultView";
 import ClinicalContextForm, { EMPTY_CONTEXT } from "./ClinicalContextForm";
 import ImageViewer from "./ImageViewer";
+import ReadingChecklist from "./ReadingChecklist";
 import RedactionCanvas from "./RedactionCanvas";
 import { ApiError, createAnalysis, imageUrl, uploadImage } from "@/lib/api";
 import type { AnalysisResult, ClinicalContext, ImageUploadResponse } from "@/lib/types";
+import { DEMO } from "@/lib/demo";
 import example from "@/data/analysis-result.example.json";
 
-type Stage = "consent" | "redact" | "review" | "result";
+// "demo": the user's own image without a real analysis (demo build, or backend in mock mode).
+// The mock fixture is a pathological case (STEMI) and must never be shown as the result for an uploaded image.
+type Stage = "consent" | "redact" | "review" | "demo" | "result";
+
+const UPLOAD_CHECKLIST_KEY = "ecg-checklist-upload";
 
 const CONSENT_ITEMS = [
   "Tôi đã che hoặc cắt bỏ họ tên, mã bệnh nhân, ngày sinh, số giường, tên cơ sở y tế trên ảnh.",
@@ -24,6 +30,7 @@ export default function UploadFlow() {
   const [upload, setUpload] = useState<ImageUploadResponse | null>(null);
   const [context, setContext] = useState<ClinicalContext>(EMPTY_CONTEXT);
   const [result, setResult] = useState<AnalysisResult | null>(null);
+  const [isSample, setIsSample] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -53,6 +60,11 @@ export default function UploadFlow() {
   const onRedacted = async (blob: Blob) => {
     const res = await run(() => uploadImage(blob, allConsented));
     if (res) {
+      try {
+        localStorage.removeItem(UPLOAD_CHECKLIST_KEY); // new image: start the checklist fresh
+      } catch {
+        /* storage unavailable */
+      }
       setUpload(res);
       setStage("review");
     }
@@ -60,11 +72,25 @@ export default function UploadFlow() {
 
   const onAnalyze = async () => {
     if (!upload) return;
-    const res = await run(() => createAnalysis(upload.image_id, context));
-    if (res) {
-      setResult(res);
-      setStage("result");
+    if (DEMO) {
+      setStage("demo");
+      return;
     }
+    const res = await run(() => createAnalysis(upload.image_id, context));
+    if (!res) return;
+    if (res.model_info?.mode === "mock") {
+      setStage("demo"); // no real analysis available: do not present the fixture as this image's result
+      return;
+    }
+    setIsSample(false);
+    setResult(res);
+    setStage("result");
+  };
+
+  const showSample = () => {
+    setIsSample(true);
+    setResult(example as AnalysisResult);
+    setStage("result");
   };
 
   const reset = () => {
@@ -72,6 +98,7 @@ export default function UploadFlow() {
     setFile(null);
     setUpload(null);
     setResult(null);
+    setIsSample(false);
     setContext(EMPTY_CONTEXT);
     setConsent(CONSENT_ITEMS.map(() => false));
   };
@@ -80,8 +107,8 @@ export default function UploadFlow() {
     <div className="space-y-6">
       <ol className="flex flex-wrap gap-2 text-sm">
         {(["consent", "redact", "review", "result"] as Stage[]).map((s, i) => (
-          <li key={s} className={`rounded-full px-3 py-1 ${stage === s ? "bg-sky-600 text-white" : "bg-slate-200"}`}>
-            {i + 1}. {{ consent: "Ẩn danh & chọn ảnh", redact: "Che thông tin", review: "Chất lượng & ngữ cảnh", result: "Kết quả" }[s]}
+          <li key={s} className={`rounded-full px-3 py-1 ${stage === s || (s === "result" && stage === "demo") ? "bg-sky-600 text-white" : "bg-slate-200"}`}>
+            {i + 1}. {{ consent: "Ẩn danh & chọn ảnh", redact: "Che thông tin", review: "Chất lượng & ngữ cảnh", demo: "Kết quả", result: "Kết quả" }[s]}
           </li>
         ))}
       </ol>
@@ -125,9 +152,9 @@ export default function UploadFlow() {
           />
           <button
             type="button" className="text-sm text-sky-700 underline"
-            onClick={() => { setResult(example as AnalysisResult); setStage("result"); }}
+            onClick={showSample}
           >
-            Xem kết quả mẫu (không cần máy chủ)
+            Xem kết quả mẫu (ca minh họa có sẵn, không phải ảnh của bạn)
           </button>
         </section>
       )}
@@ -183,7 +210,40 @@ export default function UploadFlow() {
               onClick={onAnalyze}
               className="ml-auto rounded-md bg-sky-600 px-4 py-1.5 text-sm text-white disabled:bg-slate-300"
             >
-              {busy ? "Đang phân tích…" : "Phân tích"}
+              {busy ? "Đang phân tích…" : DEMO ? "Tiếp tục (chế độ demo)" : "Phân tích"}
+            </button>
+          </div>
+        </section>
+      )}
+
+      {stage === "demo" && upload && (
+        <section className="space-y-4">
+          <div role="status" className="rounded-lg border-2 border-amber-400 bg-amber-50 p-4 text-sm text-amber-900">
+            <p className="text-base font-semibold">Chế độ demo: chưa phân tích thật</p>
+            <p className="mt-1">
+              Ảnh của bạn chưa được phân tích bởi thuật toán hay mô hình nào, nên công cụ không đưa ra bất kỳ nhận định bệnh lý nào cho ảnh này.
+              Hãy tự đọc bằng công cụ đo trên ảnh và checklist 8 bước bên dưới.
+            </p>
+            <p className="mt-1 text-xs">Chỉ dùng cho học tập, không dùng để chẩn đoán hay quyết định điều trị.</p>
+          </div>
+
+          <ImageViewer
+            src={imageUrl(upload.image_id)} alt="Ảnh ECG đã ẩn danh"
+            width={upload.width} height={upload.height}
+            paperSpeed={context.paper_speed_mm_s} gain={context.gain_mm_mv}
+          />
+
+          <div>
+            <h2 className="mb-2 text-lg font-semibold">Tự đọc theo 8 bước</h2>
+            <ReadingChecklist storageKey={UPLOAD_CHECKLIST_KEY} />
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="rounded-md border px-3 py-1.5 text-sm" onClick={reset}>
+              Phân tích ảnh khác
+            </button>
+            <button type="button" className="rounded-md border px-3 py-1.5 text-sm text-sky-700" onClick={showSample}>
+              Xem kết quả mẫu (ca minh họa, không phải ảnh của bạn)
             </button>
           </div>
         </section>
@@ -191,6 +251,11 @@ export default function UploadFlow() {
 
       {stage === "result" && result && (
         <section className="space-y-4">
+          {isSample && (
+            <p className="rounded-md border border-sky-200 bg-sky-50 p-2 text-sm text-sky-900">
+              Đây là <strong>kết quả mẫu của một ca minh họa có sẵn</strong>, không liên quan đến ảnh bạn tải lên.
+            </p>
+          )}
           <AnalysisResultView result={result} />
           <button type="button" className="rounded-md border px-3 py-1.5 text-sm" onClick={reset}>
             Phân tích ảnh khác

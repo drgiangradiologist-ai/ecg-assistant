@@ -178,7 +178,7 @@
       },
       {
         "step": "qtc",
-        "observation": "QT ở DII ≈ 9 ô nhỏ, RR ≈ 20 ô nhỏ.",
+        "observation": "ST chênh lên ở DII, DIII, aVF dính liền vào sóng T nên khó xác định điểm kết thúc T ở các chuyển đạo dưới. Ước lượng thô ở V5: QT ≈ 9 ô nhỏ, RR ≈ 20 ô nhỏ.",
         "measurements": [
           {
             "name": "QT",
@@ -186,7 +186,7 @@
             "unit": "ms",
             "method": "estimated_visually",
             "leads": [
-              "II"
+              "V5"
             ]
           },
           {
@@ -195,7 +195,7 @@
             "unit": "ms",
             "method": "estimated_visually",
             "leads": [
-              "II"
+              "V5"
             ]
           },
           {
@@ -204,13 +204,13 @@
             "unit": "ms",
             "method": "estimated_visually",
             "leads": [
-              "II"
+              "V5"
             ]
           }
         ],
-        "interpretation": "QTc trong giới hạn bình thường.",
+        "interpretation": "QTc ước tính ≈ 400 ms nhưng KÉM TIN CẬY; không dùng giá trị này để kết luận.",
         "confidence": "low",
-        "uncertainty_reason": "Điểm kết thúc sóng T khó xác định do T dẹt ở DII; tốc độ giấy chưa xác nhận."
+        "uncertainty_reason": "ST chênh lên dính vào sóng T làm điểm kết thúc T khó xác định; tốc độ giấy chưa xác nhận."
       },
       {
         "step": "territory",
@@ -280,8 +280,8 @@
         "reason": "Đường nền dao động nhẹ, quyết định gợi ý chính."
       },
       {
-        "item": "Đo lại QT ở chuyển đạo có T rõ nhất (V5)",
-        "reason": "T dẹt ở DII khiến điểm kết thúc T khó xác định."
+        "item": "Đo lại QT ở chuyển đạo có T tách rõ khỏi đoạn ST (ví dụ V5), dùng phương pháp tiếp tuyến",
+        "reason": "Ở chuyển đạo dưới, ST chênh lên dính vào T nên QT kém tin cậy."
       }
     ],
     "red_flags": [

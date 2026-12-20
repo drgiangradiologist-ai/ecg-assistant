@@ -11,7 +11,7 @@
   "images": [
     {
       "src": "/library/placeholder-12lead.svg",
-      "alt": "ECG 12 chuyển đạo nhịp xoang bình thường, bố cục 3x4 kèm dải nhịp DII",
+      "alt": "Ảnh minh họa chung (không phải ECG thật của mẫu Nhịp xoang bình thường)",
       "width": 1600,
       "height": 900,
       "paper_speed_mm_s": 25,
@@ -49,8 +49,9 @@
   },
   "key_features": [
     {
-      "feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS",
+      "feature": "Sóng P dương ở DI, DII, âm ở aVR; mỗi P theo sau bởi một QRS",
       "leads": [
+        "I",
         "II",
         "aVR"
       ],
@@ -82,6 +83,11 @@
       "diagnosis": "Nhịp nhĩ lạc chỗ",
       "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).",
       "related_slug": null
+    },
+    {
+      "diagnosis": "Loạn nhịp xoang hô hấp",
+      "how_to_distinguish": "RR thay đổi theo nhịp thở nhưng P vẫn là P xoang.",
+      "related_slug": "loan-nhip-xoang-ho-hap"
     }
   ],
   "teaching_points": [
@@ -89,27 +95,40 @@
     "Sóng T âm đơn độc ở DIII hoặc V1 có thể bình thường."
   ],
   "pitfalls": [
-    "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc dextrocardia."
+    "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc tim sang phải."
   ],
   "clinical_relevance": null,
   "tags": [
     "co-ban",
     "doi-chieu"
   ],
+  "reference_answers": {
+    "rhythm": "Nhịp xoang đều: P đồng dạng, dương ở DI và DII, âm ở aVR; mỗi P theo sau bởi một QRS; không có dấu hiệu đảo điện cực tay.",
+    "rate": "Khoảng 72 l/ph (RR ≈ 4 ô lớn ở giấy 25 mm/s: 300 / 4 ≈ 75).",
+    "axis": "Trục bình thường, khoảng +60° (QRS dương ở DI và aVF).",
+    "p_wave_pr": "P < 120 ms và < 2,5 mm ở DII; PR ≈ 160 ms, hằng định; không lớn nhĩ, không block AV, không tiền kích thích.",
+    "qrs": "QRS hẹp ≈ 90 ms; không có Q bệnh lý (chỉ q vách nhỏ ở DI, aVL, V5–V6); không đủ tiêu chuẩn dày thất; chuyển tiếp V3–V4.",
+    "st_t": "ST đẳng điện; T cùng chiều QRS; không có dạng tương đương STEMI.",
+    "qtc": "QTc ≈ 410 ms, trong giới hạn bình thường.",
+    "territory": "ECG 12 chuyển đạo trong giới hạn bình thường: nhịp xoang ≈ 72 l/ph, trục bình thường, không có bất thường khu trú theo vùng."
+  },
+  "references": [
+    "Kligfield P, et al. AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part I. Circulation 2007;115:1306–1324."
+  ],
   "sources": [
     {
-      "name": "PTB-XL (PhysioNet)",
-      "url": "https://physionet.org/content/ptb-xl/",
-      "license": "CC-BY-4.0",
-      "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+      "name": "Ảnh minh họa chung của dự án",
+      "url": null,
+      "license": "own-work",
+      "attribution": "Ảnh minh họa chung do dự án vẽ, không phải ECG thật của mẫu này. Sẽ thay bằng ECG có giấy phép rõ (ví dụ PTB-XL, CC BY 4.0).",
       "retrieved_at": null,
-      "modifications": "Ảnh dựng lại từ tín hiệu số; bản placeholder cho tới khi dựng xong."
+      "modifications": null
     }
   ],
   "review": {
     "status": "draft",
     "reviewed_by": [],
     "reviewed_at": null,
-    "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."
+    "notes": "Chưa được duyệt chuyên môn. Mọi ngưỡng số cần người duyệt xác nhận."
   }
 }

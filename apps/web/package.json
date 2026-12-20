@@ -7,15 +7,22 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "build:demo": "NEXT_PUBLIC_DEMO=1 next build"
+    "build:demo": "NEXT_PUBLIC_DEMO=1 next build",
+    "copy-ocr": "node scripts/copy-ocr-assets.mjs",
+    "predev": "npm run copy-ocr",
+    "prebuild": "npm run copy-ocr",
+    "prebuild:demo": "npm run copy-ocr"
   },
   "dependencies": {
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/vie": "1.0.0",
     "@types/node": "^22",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

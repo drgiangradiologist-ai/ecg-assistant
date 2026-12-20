@@ -280,6 +280,110 @@
       "title": "Range",
       "type": "object"
     },
+    "ReferenceAnswers": {
+      "additionalProperties": false,
+      "description": "Reference answers for the 8-step reading checklist, keyed by step id (see StepId).",
+      "properties": {
+        "rhythm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rhythm"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axis"
+        },
+        "p_wave_pr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Wave Pr"
+        },
+        "qrs": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qrs"
+        },
+        "st_t": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "St T"
+        },
+        "qtc": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Qtc"
+        },
+        "territory": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Territory"
+        }
+      },
+      "title": "ReferenceAnswers",
+      "type": "object"
+    },
     "Review": {
       "additionalProperties": false,
       "properties": {
@@ -508,7 +612,28 @@
       "title": "Tags",
       "type": "array"
     },
+    "reference_answers": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReferenceAnswers"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Reference answer per checklist step, shown after the learner reveals hints"
+    },
+    "references": {
+      "description": "Clinical literature/guidelines backing the content (citation strings)",
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
     "sources": {
+      "description": "Image/content provenance and licence",
       "items": {
         "$ref": "#/$defs/Source"
       },

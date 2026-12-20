@@ -40,7 +40,7 @@ ecg-assistant/
 │   ├── scripts/export_schemas.py  Sinh packages/schemas từ Pydantic
 │   └── tests/                     20 test: ẩn danh, quality gate, post-check, API
 ├── packages/schemas/              JSON Schema + ví dụ (sinh tự động)
-├── docs/                          01 kiến trúc · 02 đặc tả dữ liệu · 03 system prompt · 04 kế hoạch MVP
+├── docs/                          01 kiến trúc · 02 đặc tả dữ liệu · 03 system prompt · 04 kế hoạch MVP · 05 kiến trúc máy chủ
 ├── docker-compose.yml, .env.example, .github/workflows/ci.yml
 ```
 
