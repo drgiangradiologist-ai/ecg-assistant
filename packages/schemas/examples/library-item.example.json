@@ -11,7 +11,7 @@
   "images": [
     {
       "src": "/library/placeholder-12lead.svg",
-      "alt": "ECG 12 chuyển đạo nhịp xoang bình thường, bố cục 3x4 kèm dải nhịp DII",
+      "alt": "Ảnh minh họa chung (không phải ECG thật của mẫu Nhịp xoang bình thường)",
       "width": 1600,
       "height": 900,
       "paper_speed_mm_s": 25,
@@ -49,8 +49,9 @@
   },
   "key_features": [
     {
-      "feature": "Sóng P dương ở DII, âm ở aVR; mỗi P theo sau bởi một QRS",
+      "feature": "Sóng P dương ở DI, DII, âm ở aVR; mỗi P theo sau bởi một QRS",
       "leads": [
+        "I",
         "II",
         "aVR"
       ],
@@ -82,6 +83,11 @@
       "diagnosis": "Nhịp nhĩ lạc chỗ",
       "how_to_distinguish": "Trục P bất thường (P âm ở DII hoặc dương ở aVR).",
       "related_slug": null
+    },
+    {
+      "diagnosis": "Loạn nhịp xoang hô hấp",
+      "how_to_distinguish": "RR thay đổi theo nhịp thở nhưng P vẫn là P xoang.",
+      "related_slug": "loan-nhip-xoang-ho-hap"
     }
   ],
   "teaching_points": [
@@ -89,7 +95,7 @@
     "Sóng T âm đơn độc ở DIII hoặc V1 có thể bình thường."
   ],
   "pitfalls": [
-    "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc dextrocardia."
+    "Đảo điện cực tay (P và QRS âm ở DI) dễ bị đọc nhầm thành trục lệch phải hoặc tim sang phải."
   ],
   "clinical_relevance": null,
   "tags": [
@@ -106,20 +112,23 @@
     "qtc": "QTc ≈ 410 ms, trong giới hạn bình thường.",
     "territory": "ECG 12 chuyển đạo trong giới hạn bình thường: nhịp xoang ≈ 72 l/ph, trục bình thường, không có bất thường khu trú theo vùng."
   },
+  "references": [
+    "Kligfield P, et al. AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part I. Circulation 2007;115:1306–1324."
+  ],
   "sources": [
     {
-      "name": "PTB-XL (PhysioNet)",
-      "url": "https://physionet.org/content/ptb-xl/",
-      "license": "CC-BY-4.0",
-      "attribution": "Wagner P. et al. PTB-XL, a large publicly available electrocardiography dataset. PhysioNet. CC BY 4.0.",
+      "name": "Ảnh minh họa chung của dự án",
+      "url": null,
+      "license": "own-work",
+      "attribution": "Ảnh minh họa chung do dự án vẽ, không phải ECG thật của mẫu này. Sẽ thay bằng ECG có giấy phép rõ (ví dụ PTB-XL, CC BY 4.0).",
       "retrieved_at": null,
-      "modifications": "Ảnh dựng lại từ tín hiệu số; bản placeholder cho tới khi dựng xong."
+      "modifications": null
     }
   ],
   "review": {
     "status": "draft",
     "reviewed_by": [],
     "reviewed_at": null,
-    "notes": "Chờ bác sĩ tim mạch duyệt nội dung và ảnh."
+    "notes": "Chưa được duyệt chuyên môn. Mọi ngưỡng số cần người duyệt xác nhận."
   }
 }

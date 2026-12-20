@@ -14,8 +14,13 @@ const MODULES = [
     body: "Mẫu chuẩn theo nhóm, có thông số, dấu hiệu mấu chốt, chẩn đoán phân biệt và nguồn/bản quyền.",
   },
   {
+    href: "/quiz",
+    title: "3. Quiz luyện đọc",
+    body: "Chọn chẩn đoán, tính giá trị đo, chọn dấu hiệu mấu chốt, cặp đối chiếu; lưu tiến bộ và lịch ôn lặp lại.",
+  },
+  {
     href: "/analyze",
-    title: "3. Phân tích ảnh ECG tải lên",
+    title: "4. Phân tích ảnh ECG tải lên",
     body: "Ẩn danh hóa, kiểm tra chất lượng ảnh, đọc theo cấu trúc kèm mức tin cậy và cảnh báo sai số.",
   },
 ];
@@ -31,7 +36,7 @@ export default function Home() {
           trên bản ECG gốc.
         </p>
       </section>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {MODULES.map((m) => (
           <Link key={m.href} href={m.href} className="rounded-xl border bg-white p-5 shadow-sm transition hover:border-sky-400 hover:shadow">
             <h2 className="font-semibold">{m.title}</h2>

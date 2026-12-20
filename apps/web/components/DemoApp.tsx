@@ -3,15 +3,17 @@
 import { useEffect, useState } from "react";
 import LibraryDetail from "./LibraryDetail";
 import LibraryGrid from "./LibraryGrid";
+import Quiz from "./Quiz";
 import ReadingChecklist from "./ReadingChecklist";
 import UploadFlow from "./UploadFlow";
 import { getItem } from "@/lib/library";
 
 // Single-page shell for the static try-out build: views are routed on location.hash
-// (#guide, #library, #lib-<slug>, #analyze) so it works inside any host/base path.
+// (#guide, #library, #lib-<slug>, #quiz, #analyze) so it works inside any host/base path.
 const TABS = [
   { id: "guide", label: "Hướng dẫn đọc" },
   { id: "library", label: "Thư viện mẫu" },
+  { id: "quiz", label: "Quiz" },
   { id: "analyze", label: "Phân tích ảnh" },
 ];
 
@@ -64,11 +66,12 @@ export default function DemoApp() {
               Dành cho sinh viên y và bác sĩ ôn luyện, giảng dạy và đối chiếu checklist. Mọi gợi ý đều cần được tự kiểm tra lại trên bản ECG gốc.
             </p>
           </section>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["guide", "1. Hướng dẫn đọc ECG từng bước", "Quy trình 8 bước với checklist tương tác và chế độ tự đọc trước khi mở gợi ý."],
               ["library", "2. Thư viện sóng bình thường & bệnh lý", "Mẫu theo nhóm, thông số, dấu hiệu mấu chốt, chẩn đoán phân biệt, nguồn/bản quyền."],
-              ["analyze", "3. Phân tích ảnh ECG tải lên", "Ẩn danh hóa, che thông tin, thước đo trên ảnh, kết quả có cấu trúc kèm độ tin cậy và cảnh báo."],
+              ["quiz", "3. Quiz luyện đọc", "Chọn chẩn đoán, tính giá trị đo, chọn dấu hiệu mấu chốt, cặp đối chiếu; lưu tiến bộ và lịch ôn lặp lại."],
+              ["analyze", "4. Phân tích ảnh ECG tải lên", "Ẩn danh hóa, che thông tin, thước đo trên ảnh; bản dùng thử chưa phân tích thật."],
             ].map(([id, title, body]) => (
               <button key={id} type="button" onClick={() => go(id)} className="rounded-xl border bg-white p-5 text-left shadow-sm hover:border-sky-400">
                 <h2 className="font-semibold">{title}</h2>
@@ -98,6 +101,17 @@ export default function DemoApp() {
           <button type="button" onClick={() => go("library")} className="text-sm text-sky-700">← Thư viện</button>
           <LibraryDetail
             item={item}
+            renderLink={(s, children) => (
+              <button type="button" className="text-sky-700 underline" onClick={() => go(`lib-${s}`)}>{children}</button>
+            )}
+          />
+        </div>
+      )}
+
+      {tab === "quiz" && (
+        <div className="space-y-4">
+          <h1 className="text-2xl font-bold">Quiz luyện đọc ECG</h1>
+          <Quiz
             renderLink={(s, children) => (
               <button type="button" className="text-sky-700 underline" onClick={() => go(`lib-${s}`)}>{children}</button>
             )}

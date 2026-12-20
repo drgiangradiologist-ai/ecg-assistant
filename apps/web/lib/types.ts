@@ -160,6 +160,8 @@ export interface LibraryItem {
   tags: string[];
   /** Đáp án tham khảo cho checklist 8 bước, hiện sau khi người học mở gợi ý từng bước. */
   reference_answers?: ReferenceAnswers | null;
+  /** Tài liệu tham khảo lâm sàng (hướng dẫn, bài báo) cho nội dung của mẫu. */
+  references?: string[];
   sources: {
     name: string; url: string | null; license: string; attribution: string;
     retrieved_at: string | null; modifications: string | null;

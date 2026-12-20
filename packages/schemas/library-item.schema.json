@@ -624,7 +624,16 @@
       "default": null,
       "description": "Reference answer per checklist step, shown after the learner reveals hints"
     },
+    "references": {
+      "description": "Clinical literature/guidelines backing the content (citation strings)",
+      "items": {
+        "type": "string"
+      },
+      "title": "References",
+      "type": "array"
+    },
     "sources": {
+      "description": "Image/content provenance and licence",
       "items": {
         "$ref": "#/$defs/Source"
       },

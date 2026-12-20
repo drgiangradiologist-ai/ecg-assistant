@@ -5,6 +5,35 @@ Không ai ngoài người duyệt chuyên môn được đổi trạng thái san
 
 Người duyệt chuyên môn: _[điền tên, chuyên khoa, cơ sở công tác]_
 
+## [Chưa phát hành] – P1: thư viện mở rộng và Quiz
+
+### Thư viện (55 mẫu, `apps/web/data/library.json`)
+- Mở rộng từ 4 lên **55 mẫu**, giữ schema 1.0.0; mọi mẫu `review.status = "draft"` và hiện nhãn "Chưa được duyệt chuyên môn".
+- Nhóm: bình thường và biến thể (4), rối loạn nhịp (13), block (10), dày/lớn buồng (6), thiếu máu/nhồi máu (13), điện giải/thuốc/thiết bị (9).
+- Nhóm "Khác" (viêm màng ngoài tim, thuyên tắc phổi, Brugada, Takotsubo, bệnh cơ tim phì đại, hạ thân nhiệt) nằm trong nhóm gần nhất của schema và gắn thẻ `khac` để lọc, vì schema 1.0.0 không có nhóm "khác".
+- Mỗi mẫu có: thông số, dấu hiệu mấu chốt (`is_mandatory`), chẩn đoán phân biệt có `related_slug` tới mẫu đối chiếu (đã kiểm tra tự động: mọi liên kết đều trỏ tới mẫu có thật), bẫy thường gặp, điểm giảng dạy, `reference_answers` đủ 8 bước.
+- Thêm trường tùy chọn `references` (danh sách tài liệu lâm sàng) vào schema; trang chi tiết hiện "Tài liệu tham khảo", ý nghĩa lâm sàng và thẻ.
+- STEMI thành dưới: thêm dấu hiệu thất phải (V4R; thận trọng nitrat/lợi tiểu), ST chênh xuống V1–V3 nghĩ thành sau, block AV đi kèm; thêm mẫu riêng "Nhồi máu thất phải".
+- Ảnh: chưa có ảnh ECG thật có giấy phép (máy chủ PhysioNet/PTB-XL không truy cập được từ môi trường làm việc). Mọi mẫu dùng ảnh minh họa chung, ghi rõ "Ảnh minh họa, không phải ECG thật của mẫu này" trên trang và trong `sources` (license `own-work`).
+- Bộ lọc thư viện: nhóm, độ khó, thẻ, ô tìm kiếm không dấu (gõ "nhoi mau" vẫn tìm được "Nhồi máu").
+
+### Quiz (`#quiz` ở bản dùng thử, `/quiz` ở bản có máy chủ)
+- Bốn dạng câu hỏi dựng từ thư viện: (a) chọn chẩn đoán từ mô tả ECG, (b) điền giá trị đo (tần số từ RR, PR, QRS từ số ô nhỏ, QTc Bazett từ QT và RR) với dung sai, (c) chọn tất cả dấu hiệu mấu chốt bắt buộc (nhiều đáp án), (d) cặp đối chiếu.
+- Vì chưa có ảnh thật, câu hỏi "nhìn ECG" dùng mô tả ECG (nhịp, thông số, dấu hiệu) thay cho ảnh.
+- Chấm điểm, giải thích, liên kết về mẫu. 16 cặp đối chiếu (ví dụ viêm màng ngoài tim và STEMI thành dưới, tăng kali và T tối cấp, tái cực sớm và STEMI thành trước, Mobitz I và Mobitz II).
+- Tiến bộ lưu trong localStorage (có try/catch): điểm theo bước đọc, mẫu hay sai, lịch ôn lặp lại ngắt quãng kiểu Leitner (5 hộp: 1, 2, 4, 8, 16 ngày; trả lời sai thì quay về hộp 1 và ôn lại sau 10 phút).
+- Bốn chế độ: ngẫu nhiên, ôn tập đến hạn, mẫu hay sai, cặp đối chiếu.
+
+### Kiểm thử
+- Thêm `services/api/tests/test_library_content.py`: 40–60 mẫu, slug/id duy nhất, `related_slug` hợp lệ, mọi mẫu draft, có `references` và đủ 8 `reference_answers`, có ít nhất một dấu hiệu bắt buộc.
+
+### Cần người duyệt xác nhận (P1)
+- **Toàn bộ nội dung 55 mẫu** (thông số điển hình, dấu hiệu mấu chốt, cách phân biệt, đáp án tham khảo). Mẫu tiện duyệt trước: các mẫu gắn thẻ "Cấp cứu" (19 mẫu).
+- Các chỗ trong nội dung có ghi "cần người duyệt xác nhận": ngưỡng T âm ở vận động viên, tỉ số ST/T ở V6 trong viêm màng ngoài tim, tỉ số T/QRS trong phình thất, khoảng thời gian ghi lặp lại ECG khi nghi T tối cấp, ngưỡng kali theo từng giai đoạn, danh sách thuốc gây QT dài, thuật ngữ "block ba bó", diễn đạt chống chỉ định gắng sức trong Wellens, thuật toán Vereckei.
+- Nguồn tham khảo cho tăng kali máu và hạ thân nhiệt hiện chỉ là bài tổng quan; cần người duyệt chọn nguồn chuẩn.
+- Dung sai trong Quiz: tần số ± 5% (tối thiểu ± 3 l/ph), PR và QRS ± 10 ms, QTc ± 15 ms.
+- Ánh xạ nhóm "Khác" vào nhóm của schema (ví dụ thuyên tắc phổi đặt trong "Dày / lớn buồng tim", hạ thân nhiệt trong "Điện giải / ngộ độc thuốc").
+
 ## [Chưa phát hành] – P0: sửa lỗi và nội dung lâm sàng
 
 ### Sửa lỗi

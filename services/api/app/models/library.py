@@ -121,5 +121,8 @@ class LibraryItem(_M):
     reference_answers: ReferenceAnswers | None = Field(
         default=None, description="Reference answer per checklist step, shown after the learner reveals hints"
     )
-    sources: list[Source] = Field(min_length=1)
+    references: list[str] = Field(
+        default_factory=list, description="Clinical literature/guidelines backing the content (citation strings)"
+    )
+    sources: list[Source] = Field(min_length=1, description="Image/content provenance and licence")
     review: Review
