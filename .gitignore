@@ -9,3 +9,4 @@ __pycache__/
 services/api/data/
 .env
 apps/web/out/
+*.egg-info/
